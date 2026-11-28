@@ -224,16 +224,7 @@
                 "argument",
                 "operator",
                 "value"
-            ],
-            "language": {
-                "nodejs": {
-                    "requiredOutputs": [
-                        "argument",
-                        "operator",
-                        "value"
-                    ]
-                }
-            }
+            ]
         },
         "thoth:governance/getDecisionsDecision:getDecisionsDecision": {
             "properties": {
@@ -608,14 +599,14 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
+                    "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
                 },
                 "allowedTools": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
+                    "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
                 },
                 "apiKey": {
                     "type": "string",
@@ -640,7 +631,7 @@
                 },
                 "kind": {
                     "type": "string",
-                    "description": "Key kind. Omit for an ordinary key. `mcp_gateway` issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both `allowedAgents` and `allowedTools`. Changing it replaces the key."
+                    "description": "Key kind. Omit for an ordinary key. \u003cspan pulumi-lang-nodejs=\"`mcpGateway`\" pulumi-lang-dotnet=\"`McpGateway`\" pulumi-lang-go=\"`mcpGateway`\" pulumi-lang-python=\"`mcp_gateway`\" pulumi-lang-yaml=\"`mcpGateway`\" pulumi-lang-java=\"`mcpGateway`\"\u003e`mcpGateway`\u003c/span\u003e issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both \u003cspan pulumi-lang-nodejs=\"`allowedAgents`\" pulumi-lang-dotnet=\"`AllowedAgents`\" pulumi-lang-go=\"`allowedAgents`\" pulumi-lang-python=\"`allowed_agents`\" pulumi-lang-yaml=\"`allowedAgents`\" pulumi-lang-java=\"`allowedAgents`\"\u003e`allowedAgents`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e. Changing it replaces the key."
                 },
                 "lastUsedAt": {
                     "type": "string",
@@ -697,14 +688,14 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
+                    "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
                 },
                 "allowedTools": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
+                    "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
                 },
                 "jitReason": {
                     "type": "string",
@@ -712,7 +703,7 @@
                 },
                 "kind": {
                     "type": "string",
-                    "description": "Key kind. Omit for an ordinary key. `mcp_gateway` issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both `allowedAgents` and `allowedTools`. Changing it replaces the key."
+                    "description": "Key kind. Omit for an ordinary key. \u003cspan pulumi-lang-nodejs=\"`mcpGateway`\" pulumi-lang-dotnet=\"`McpGateway`\" pulumi-lang-go=\"`mcpGateway`\" pulumi-lang-python=\"`mcp_gateway`\" pulumi-lang-yaml=\"`mcpGateway`\" pulumi-lang-java=\"`mcpGateway`\"\u003e`mcpGateway`\u003c/span\u003e issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both \u003cspan pulumi-lang-nodejs=\"`allowedAgents`\" pulumi-lang-dotnet=\"`AllowedAgents`\" pulumi-lang-go=\"`allowedAgents`\" pulumi-lang-python=\"`allowed_agents`\" pulumi-lang-yaml=\"`allowedAgents`\" pulumi-lang-java=\"`allowedAgents`\"\u003e`allowedAgents`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e. Changing it replaces the key."
                 },
                 "name": {
                     "type": "string",
@@ -750,14 +741,14 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
+                        "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Exact ids of agents under this endpoint (1 to 128 printable ASCII characters, no space, `*`, `/` or `\\`) that the key may act for. At most 64. The server lower-cases the ids; every id must already be on the endpoint. Changing it replaces the key."
                     },
                     "allowedTools": {
                         "type": "array",
                         "items": {
                             "type": "string"
                         },
-                        "description": "Required when `kind` is `mcp_gateway`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
+                        "description": "Required when `kind = \u003cspan pulumi-lang-nodejs=\"\"mcpGateway\"\" pulumi-lang-dotnet=\"\"McpGateway\"\" pulumi-lang-go=\"\"mcpGateway\"\" pulumi-lang-python=\"\"mcp_gateway\"\" pulumi-lang-yaml=\"\"mcpGateway\"\" pulumi-lang-java=\"\"mcpGateway\"\"\u003e\"mcpGateway\"\u003c/span\u003e`, rejected otherwise. Tools the key may ask about, each `\u003cupstream\u003e__\u003ctool\u003e` exactly, or `\u003cupstream\u003e__\u003ctool prefix\u003e*` with one trailing `*` after at least 3 characters. The upstream is letters, digits, `-` and `_` (no `__`, not ending in `_`); the tool is letters, digits and `_ - . :` and does not start with `_`; each part is at most 128 characters. At most 64. The server lower-cases the names. Changing it replaces the key."
                     },
                     "apiKey": {
                         "type": "string",
@@ -782,7 +773,7 @@
                     },
                     "kind": {
                         "type": "string",
-                        "description": "Key kind. Omit for an ordinary key. `mcp_gateway` issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both `allowedAgents` and `allowedTools`. Changing it replaces the key."
+                        "description": "Key kind. Omit for an ordinary key. \u003cspan pulumi-lang-nodejs=\"`mcpGateway`\" pulumi-lang-dotnet=\"`McpGateway`\" pulumi-lang-go=\"`mcpGateway`\" pulumi-lang-python=\"`mcp_gateway`\" pulumi-lang-yaml=\"`mcpGateway`\" pulumi-lang-java=\"`mcpGateway`\"\u003e`mcpGateway`\u003c/span\u003e issues the runtime key of the customer-hosted MCP gateway: it needs `permissions = [\"execute\"]` and both \u003cspan pulumi-lang-nodejs=\"`allowedAgents`\" pulumi-lang-dotnet=\"`AllowedAgents`\" pulumi-lang-go=\"`allowedAgents`\" pulumi-lang-python=\"`allowed_agents`\" pulumi-lang-yaml=\"`allowedAgents`\" pulumi-lang-java=\"`allowedAgents`\"\u003e`allowedAgents`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e. Changing it replaces the key."
                     },
                     "lastUsedAt": {
                         "type": "string",
@@ -3028,7 +3019,7 @@
                 },
                 "secretBrokerAuthBindingsJson": {
                     "type": "string",
-                    "description": "JSON array of auth binding objects. Each has host_pattern, header, secret_ref (a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records), agent_ids and tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its agent_ids and tools are explicit and its upstream equals the request's upstream)."
+                    "description": "JSON array of auth binding objects. Each has host_pattern, header,\u003cspan pulumi-lang-nodejs=\" secretRef \" pulumi-lang-dotnet=\" SecretRef \" pulumi-lang-go=\" secretRef \" pulumi-lang-python=\" secret_ref \" pulumi-lang-yaml=\" secretRef \" pulumi-lang-java=\" secretRef \"\u003e secretRef \u003c/span\u003e(a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records),\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools are explicit and its upstream equals the request's upstream)."
                 },
                 "secretBrokerEnabled": {
                     "type": "boolean",
@@ -3165,7 +3156,7 @@
                 },
                 "secretBrokerAuthBindingsJson": {
                     "type": "string",
-                    "description": "JSON array of auth binding objects. Each has host_pattern, header, secret_ref (a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records), agent_ids and tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its agent_ids and tools are explicit and its upstream equals the request's upstream)."
+                    "description": "JSON array of auth binding objects. Each has host_pattern, header,\u003cspan pulumi-lang-nodejs=\" secretRef \" pulumi-lang-dotnet=\" SecretRef \" pulumi-lang-go=\" secretRef \" pulumi-lang-python=\" secret_ref \" pulumi-lang-yaml=\" secretRef \" pulumi-lang-java=\" secretRef \"\u003e secretRef \u003c/span\u003e(a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records),\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools are explicit and its upstream equals the request's upstream)."
                 },
                 "secretBrokerEnabled": {
                     "type": "boolean",
@@ -3315,7 +3306,7 @@
                     },
                     "secretBrokerAuthBindingsJson": {
                         "type": "string",
-                        "description": "JSON array of auth binding objects. Each has host_pattern, header, secret_ref (a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records), agent_ids and tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its agent_ids and tools are explicit and its upstream equals the request's upstream)."
+                        "description": "JSON array of auth binding objects. Each has host_pattern, header,\u003cspan pulumi-lang-nodejs=\" secretRef \" pulumi-lang-dotnet=\" SecretRef \" pulumi-lang-go=\" secretRef \" pulumi-lang-python=\" secret_ref \" pulumi-lang-yaml=\" secretRef \" pulumi-lang-java=\" secretRef \"\u003e secretRef \u003c/span\u003e(a reference to a stored secret, never the credential) and prefix (keep any trailing space, for example \"Bearer \"). A binding may also have id (a stable label for audit records),\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools (lists that limit the binding to those agents and tools; with neither, it applies to every agent and tool on its host) and upstream (the MCP gateway upstream the binding is for: a gateway is released a binding only when its\u003cspan pulumi-lang-nodejs=\" agentIds \" pulumi-lang-dotnet=\" AgentIds \" pulumi-lang-go=\" agentIds \" pulumi-lang-python=\" agent_ids \" pulumi-lang-yaml=\" agentIds \" pulumi-lang-java=\" agentIds \"\u003e agentIds \u003c/span\u003eand tools are explicit and its upstream equals the request's upstream)."
                     },
                     "secretBrokerEnabled": {
                         "type": "boolean",
@@ -4311,7 +4302,7 @@
                     "items": {
                         "$ref": "#/types/thoth:governance/PolicyArgumentCondition:PolicyArgumentCondition"
                     },
-                    "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in rulesJson (tool or tool_names). For example tool \"approve_expense\" with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set whenMissing to \"no_match\" to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
+                    "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in\u003cspan pulumi-lang-nodejs=\" rulesJson \" pulumi-lang-dotnet=\" RulesJson \" pulumi-lang-go=\" rulesJson \" pulumi-lang-python=\" rules_json \" pulumi-lang-yaml=\" rulesJson \" pulumi-lang-java=\" rulesJson \"\u003e rulesJson \u003c/span\u003e(tool or tool_names). For example tool \u003cspan pulumi-lang-nodejs=\"\"approveExpense\"\" pulumi-lang-dotnet=\"\"ApproveExpense\"\" pulumi-lang-go=\"\"approveExpense\"\" pulumi-lang-python=\"\"approve_expense\"\" pulumi-lang-yaml=\"\"approveExpense\"\" pulumi-lang-java=\"\"approveExpense\"\"\u003e\"approveExpense\"\u003c/span\u003e with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set\u003cspan pulumi-lang-nodejs=\" whenMissing \" pulumi-lang-dotnet=\" WhenMissing \" pulumi-lang-go=\" whenMissing \" pulumi-lang-python=\" when_missing \" pulumi-lang-yaml=\" whenMissing \" pulumi-lang-java=\" whenMissing \"\u003e whenMissing \u003c/span\u003eto \u003cspan pulumi-lang-nodejs=\"\"noMatch\"\" pulumi-lang-dotnet=\"\"NoMatch\"\" pulumi-lang-go=\"\"noMatch\"\" pulumi-lang-python=\"\"no_match\"\" pulumi-lang-yaml=\"\"noMatch\"\" pulumi-lang-java=\"\"noMatch\"\"\u003e\"noMatch\"\u003c/span\u003e to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
                 },
                 "createdAt": {
                     "type": "string",
@@ -4323,7 +4314,7 @@
                 },
                 "enabled": {
                     "type": "boolean",
-                    "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a preview: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
+                    "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a plan: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
                 },
                 "enforcement": {
                     "type": "string",
@@ -4343,7 +4334,7 @@
                 },
                 "rulesJson": {
                     "type": "string",
-                    "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it."
+                    "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it. Numeric checks on a tool's arguments go in\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003e(or, equally, under an\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003ekey here; not both)."
                 },
                 "status": {
                     "type": "string",
@@ -4388,7 +4379,7 @@
                     "items": {
                         "$ref": "#/types/thoth:governance/PolicyArgumentCondition:PolicyArgumentCondition"
                     },
-                    "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in rulesJson (tool or tool_names). For example tool \"approve_expense\" with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set whenMissing to \"no_match\" to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
+                    "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in\u003cspan pulumi-lang-nodejs=\" rulesJson \" pulumi-lang-dotnet=\" RulesJson \" pulumi-lang-go=\" rulesJson \" pulumi-lang-python=\" rules_json \" pulumi-lang-yaml=\" rulesJson \" pulumi-lang-java=\" rulesJson \"\u003e rulesJson \u003c/span\u003e(tool or tool_names). For example tool \u003cspan pulumi-lang-nodejs=\"\"approveExpense\"\" pulumi-lang-dotnet=\"\"ApproveExpense\"\" pulumi-lang-go=\"\"approveExpense\"\" pulumi-lang-python=\"\"approve_expense\"\" pulumi-lang-yaml=\"\"approveExpense\"\" pulumi-lang-java=\"\"approveExpense\"\"\u003e\"approveExpense\"\u003c/span\u003e with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set\u003cspan pulumi-lang-nodejs=\" whenMissing \" pulumi-lang-dotnet=\" WhenMissing \" pulumi-lang-go=\" whenMissing \" pulumi-lang-python=\" when_missing \" pulumi-lang-yaml=\" whenMissing \" pulumi-lang-java=\" whenMissing \"\u003e whenMissing \u003c/span\u003eto \u003cspan pulumi-lang-nodejs=\"\"noMatch\"\" pulumi-lang-dotnet=\"\"NoMatch\"\" pulumi-lang-go=\"\"noMatch\"\" pulumi-lang-python=\"\"no_match\"\" pulumi-lang-yaml=\"\"noMatch\"\" pulumi-lang-java=\"\"noMatch\"\"\u003e\"noMatch\"\u003c/span\u003e to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
                 },
                 "description": {
                     "type": "string",
@@ -4396,7 +4387,7 @@
                 },
                 "enabled": {
                     "type": "boolean",
-                    "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a preview: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
+                    "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a plan: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
                 },
                 "enforcement": {
                     "type": "string",
@@ -4412,7 +4403,7 @@
                 },
                 "rulesJson": {
                     "type": "string",
-                    "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it."
+                    "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it. Numeric checks on a tool's arguments go in\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003e(or, equally, under an\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003ekey here; not both)."
                 },
                 "type": {
                     "type": "string",
@@ -4440,7 +4431,7 @@
                         "items": {
                             "$ref": "#/types/thoth:governance/PolicyArgumentCondition:PolicyArgumentCondition"
                         },
-                        "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in rulesJson (tool or tool_names). For example tool \"approve_expense\" with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set whenMissing to \"no_match\" to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
+                        "description": "Numeric checks on the call's arguments, all of which must hold, together with the tool match in\u003cspan pulumi-lang-nodejs=\" rulesJson \" pulumi-lang-dotnet=\" RulesJson \" pulumi-lang-go=\" rulesJson \" pulumi-lang-python=\" rules_json \" pulumi-lang-yaml=\" rulesJson \" pulumi-lang-java=\" rulesJson \"\u003e rulesJson \u003c/span\u003e(tool or tool_names). For example tool \u003cspan pulumi-lang-nodejs=\"\"approveExpense\"\" pulumi-lang-dotnet=\"\"ApproveExpense\"\" pulumi-lang-go=\"\"approveExpense\"\" pulumi-lang-python=\"\"approve_expense\"\" pulumi-lang-yaml=\"\"approveExpense\"\" pulumi-lang-java=\"\"approveExpense\"\"\u003e\"approveExpense\"\u003c/span\u003e with argument \"amount\", operator \"gt\" and value 100 matches approvals over 100. At most 5. A review or block rule fails closed: a call that leaves the argument out matches (set\u003cspan pulumi-lang-nodejs=\" whenMissing \" pulumi-lang-dotnet=\" WhenMissing \" pulumi-lang-go=\" whenMissing \" pulumi-lang-python=\" when_missing \" pulumi-lang-yaml=\" whenMissing \" pulumi-lang-java=\" whenMissing \"\u003e whenMissing \u003c/span\u003eto \u003cspan pulumi-lang-nodejs=\"\"noMatch\"\" pulumi-lang-dotnet=\"\"NoMatch\"\" pulumi-lang-go=\"\"noMatch\"\" pulumi-lang-python=\"\"no_match\"\" pulumi-lang-yaml=\"\"noMatch\"\" pulumi-lang-java=\"\"noMatch\"\"\u003e\"noMatch\"\u003c/span\u003e to opt out), and a value that is present but not a plain number (a string such as \"$150\" or \"1e3\", a boolean, a list), or a key that differs from the argument only in case or separators (Amount for amount), holds the call for review. A plain decimal string such as \"150\" counts as a number. The rule depends on the exact argument name: use the name the tool declares, because synonyms such as amt are not recognised. Matching is deterministic and reads only what the call sent; it cannot judge a value the client withheld, which holds the call for review instead."
                     },
                     "createdAt": {
                         "type": "string",
@@ -4452,7 +4443,7 @@
                     },
                     "enabled": {
                         "type": "boolean",
-                        "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a preview: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
+                        "description": "Whether the rule applies once it is approved. It is true for every rule that is not disabled, a pending one included, so a rule waiting for approval shows no difference in a plan: read status. A pending rule stays pending until a signed-in org admin approves it, and an API key cannot approve its own change or turn on a rule its owner wrote (403)."
                     },
                     "enforcement": {
                         "type": "string",
@@ -4472,7 +4463,7 @@
                     },
                     "rulesJson": {
                         "type": "string",
-                        "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it."
+                        "description": "What the rule matches, as a JSON object (for example with jsonencode()) with one of tool, tool_names, model_name, model_provider, purpose, data_classification,\u003cspan pulumi-lang-nodejs=\" minTokenCount \" pulumi-lang-dotnet=\" MinTokenCount \" pulumi-lang-go=\" minTokenCount \" pulumi-lang-python=\" min_token_count \" pulumi-lang-yaml=\" minTokenCount \" pulumi-lang-java=\" minTokenCount \"\u003e minTokenCount \u003c/span\u003eor min_estimated_cost_usd, or the overlay keys\u003cspan pulumi-lang-nodejs=\" blockedTools \" pulumi-lang-dotnet=\" BlockedTools \" pulumi-lang-go=\" blockedTools \" pulumi-lang-python=\" blocked_tools \" pulumi-lang-yaml=\" blockedTools \" pulumi-lang-java=\" blockedTools \"\u003e blockedTools \u003c/span\u003eand allowed_tools. A rule with none of these is refused, because Thoth would never apply it. Numeric checks on a tool's arguments go in\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003e(or, equally, under an\u003cspan pulumi-lang-nodejs=\" argumentConditions \" pulumi-lang-dotnet=\" ArgumentConditions \" pulumi-lang-go=\" argumentConditions \" pulumi-lang-python=\" argument_conditions \" pulumi-lang-yaml=\" argumentConditions \" pulumi-lang-java=\" argumentConditions \"\u003e argumentConditions \u003c/span\u003ekey here; not both)."
                     },
                     "status": {
                         "type": "string",
@@ -9509,11 +9500,9 @@
                 "description": "A collection of arguments for invoking getToolInventory.\n",
                 "properties": {
                     "needsClassification": {
-                        "description": "True: only tools with no declared class yet. False: only declared tools. Unset: all.\n",
                         "type": "boolean"
                     },
                     "server": {
-                        "description": "Only tools whose name is mcp__<server>__<tool> for this server.\n",
                         "type": "string"
                     }
                 },
@@ -9523,7 +9512,6 @@
                 "description": "A collection of values returned by getToolInventory.\n",
                 "properties": {
                     "dataJson": {
-                        "description": "Tools as a JSON array of {tool_name, source, agent_ids, first_seen, last_seen, confirmation_status, confirmed_classes, proposed_classes, observed, recommendation}. A tool's reported description, input schema and annotations are left out, since a tool author wrote them.\n",
                         "type": "string"
                     },
                     "id": {
@@ -9531,23 +9519,18 @@
                         "type": "string"
                     },
                     "needsClassification": {
-                        "description": "True: only tools with no declared class yet. False: only declared tools. Unset: all.\n",
                         "type": "boolean"
                     },
                     "note": {
-                        "description": "The server's note on what the recommendations are.\n",
                         "type": "string"
                     },
                     "recommendationsAvailable": {
-                        "description": "False when the credential is not an admin's, so tools carry no recommendation.\n",
                         "type": "boolean"
                     },
                     "server": {
-                        "description": "Only tools whose name is mcp__<server>__<tool> for this server.\n",
                         "type": "string"
                     },
                     "total": {
-                        "description": "Number of tools returned.\n",
                         "type": "integer"
                     }
                 },
