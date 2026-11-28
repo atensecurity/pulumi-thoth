@@ -4,6 +4,8 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.25 - 2026-11-28
+
 ### Changed
 
 - `thoth.governance.Policy`: descriptions now match the server. Every write through an API key waits for a
