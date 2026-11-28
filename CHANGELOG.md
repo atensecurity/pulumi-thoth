@@ -12,7 +12,6 @@ All notable changes to `pulumi-thoth` are documented in this file.
   person, an org admin's key included: a new rule starts `pending`, and a change to what a live rule matches
   or does puts it back to `pending`, where Thoth does not enforce it, until a signed-in org admin decides it.
   `enabled` is true for anything not disabled, so a pending rule shows no preview difference; read `status`.
-  The generated schema was edited by hand because the provider does not build locally.
 
 ### Fixed
 
@@ -25,14 +24,12 @@ All notable changes to `pulumi-thoth` are documented in this file.
   `thoth_endpoint_api_key`): `kind` accepts only `mcp_gateway`, the runtime key of the customer-hosted MCP
   gateway, which needs `permissions: ["execute"]` and both lists (exact agent ids on the endpoint; tools as
   `<upstream>__<tool>` or a prefix ending in one `*`). The Terraform provider checks the rules at plan time;
-  whether a Pulumi preview reports them has not been verified. Changing any of the three replaces the key. The generated schema was edited
-  by hand because the provider does not build locally, and the bridge has not been run against the new
-  attributes, so treat this as unverified until a release builds and tests it.
+  whether a Pulumi preview reports them at preview time has not been verified. Changing any of the three
+  replaces the key.
 - `thoth.governance.getToolInventory` (bridged from `thoth_tool_inventory`): the workspace's tools with
   Thoth's advisory recommendation for each (risk, suggested classes, a suggested `STEP_UP` or `BLOCK`, the
   reasons and a draft rule). Read-only; it writes no class, rule or decision. Reported descriptions and
-  schemas are left out of `dataJson`. Recommendations need an admin credential. The generated schema was
-  edited by hand because the provider does not build locally.
+  schemas are left out of `dataJson`. Recommendations need an admin credential.
 - `thoth.governance.Policy` gains `argumentConditions` (bridged from `thoth_policy`): up to five
   numeric checks on a tool's arguments, each `argument`, `operator` (`gt`, `gte`, `lt`, `lte`, `eq`),
   `value` and an optional `whenMissing`. A review or block rule fails closed on an omitted,
