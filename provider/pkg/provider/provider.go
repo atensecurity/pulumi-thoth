@@ -68,6 +68,9 @@ func Provider() tfbridge.ProviderInfo {
 			"thoth_agent_enforcement": {
 				Tok: makeResource("governance", "AgentEnforcement"),
 			},
+			"thoth_agent_baseline_settings": {
+				Tok: makeResource("governance", "AgentBaselineSettings"),
+			},
 			"thoth_agent": {
 				Tok: makeResource("governance", "Agent"),
 			},
@@ -179,6 +182,9 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"thoth_agent_observe_summary": {
 				Tok: makeDataSource("governance", "getAgentObserveSummary"),
+			},
+			"thoth_agent_baseline": {
+				Tok: makeDataSource("governance", "getAgentBaseline"),
 			},
 			"thoth_tool_inventory": {
 				Tok: makeDataSource("governance", "getToolInventory"),

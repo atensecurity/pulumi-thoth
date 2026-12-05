@@ -4,6 +4,12 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `thoth.governance.AgentBaselineSettings` (bridged from `thoth_agent_baseline_settings`): the deviation settings
+  of an agent's accepted behavioural baseline. Accepting and declining a baseline stay a person's steps.
+- `thoth.governance.getAgentBaseline` (bridged from `thoth_agent_baseline`): reads the baseline, read-only.
+
 ## 0.1.25 - 2026-11-28
 
 ### Changed
