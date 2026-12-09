@@ -89,6 +89,9 @@ func Provider() tfbridge.ProviderInfo {
 			"thoth_org_security_settings": {
 				Tok: makeResource("governance", "OrgSecuritySettings"),
 			},
+			"thoth_org_floor": {
+				Tok: makeResource("governance", "OrgFloor"),
+			},
 			"thoth_recipient_policy": {
 				Tok: makeResource("governance", "RecipientPolicy"),
 			},
@@ -185,6 +188,18 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"thoth_agent_baseline": {
 				Tok: makeDataSource("governance", "getAgentBaseline"),
+			},
+			"thoth_tool_class_recommendations": {
+				Tok: makeDataSource("governance", "getToolClassRecommendations"),
+			},
+			"thoth_proposals": {
+				Tok: makeDataSource("governance", "getProposals"),
+			},
+			"thoth_org_floor": {
+				Tok: makeDataSource("governance", "getOrgFloor"),
+			},
+			"thoth_effective_settings": {
+				Tok: makeDataSource("governance", "getEffectiveSettings"),
 			},
 			"thoth_tool_inventory": {
 				Tok: makeDataSource("governance", "getToolInventory"),

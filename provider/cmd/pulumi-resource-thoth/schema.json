@@ -200,6 +200,57 @@
                 "status"
             ]
         },
+        "thoth:governance/OrgFloorException:OrgFloorException": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent allowed to run below the floor.\n"
+                },
+                "approvedAt": {
+                    "type": "string",
+                    "description": "When it was approved.\n"
+                },
+                "approvedBy": {
+                    "type": "string",
+                    "description": "Who approved it.\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception's ID.\n"
+                },
+                "expired": {
+                    "type": "boolean",
+                    "description": "True once its time has passed.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When it stops applying (RFC 3339, at most 720 hours from when it was made).\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why, as the admin wrote it.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`approved`\" pulumi-lang-dotnet=\"`Approved`\" pulumi-lang-go=\"`approved`\" pulumi-lang-python=\"`approved`\" pulumi-lang-yaml=\"`approved`\" pulumi-lang-java=\"`approved`\"\u003e`approved`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pending`\" pulumi-lang-dotnet=\"`Pending`\" pulumi-lang-go=\"`pending`\" pulumi-lang-python=\"`pending`\" pulumi-lang-yaml=\"`pending`\" pulumi-lang-java=\"`pending`\"\u003e`pending`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\"\u003e`expired`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`revoked`\" pulumi-lang-dotnet=\"`Revoked`\" pulumi-lang-go=\"`revoked`\" pulumi-lang-python=\"`revoked`\" pulumi-lang-yaml=\"`revoked`\" pulumi-lang-java=\"`revoked`\"\u003e`revoked`\u003c/span\u003e. Only an approved, unexpired exception applies.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "agentId",
+                        "approvedAt",
+                        "approvedBy",
+                        "exceptionId",
+                        "expired",
+                        "expiresAt",
+                        "reason",
+                        "status"
+                    ]
+                }
+            }
+        },
         "thoth:governance/PolicyArgumentCondition:PolicyArgumentCondition": {
             "properties": {
                 "argument": {
@@ -281,6 +332,132 @@
                 "reasonCode",
                 "resolution",
                 "toolName"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getEffectiveSettingsSettings:getEffectiveSettingsSettings": {
+            "properties": {
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception that lets the agent run below the floor, when one does (empty otherwise).\n"
+                },
+                "locked": {
+                    "type": "boolean",
+                    "description": "True when the agent layer cannot loosen the value.\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why: \u003cspan pulumi-lang-nodejs=\"`orgFloor`\" pulumi-lang-dotnet=\"`OrgFloor`\" pulumi-lang-go=\"`orgFloor`\" pulumi-lang-python=\"`org_floor`\" pulumi-lang-yaml=\"`orgFloor`\" pulumi-lang-java=\"`orgFloor`\"\u003e`orgFloor`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`belowOrgFloor`\" pulumi-lang-dotnet=\"`BelowOrgFloor`\" pulumi-lang-go=\"`belowOrgFloor`\" pulumi-lang-python=\"`below_org_floor`\" pulumi-lang-yaml=\"`belowOrgFloor`\" pulumi-lang-java=\"`belowOrgFloor`\"\u003e`belowOrgFloor`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`orgException`\" pulumi-lang-dotnet=\"`OrgException`\" pulumi-lang-go=\"`orgException`\" pulumi-lang-python=\"`org_exception`\" pulumi-lang-yaml=\"`orgException`\" pulumi-lang-java=\"`orgException`\"\u003e`orgException`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`agentMode`\" pulumi-lang-dotnet=\"`AgentMode`\" pulumi-lang-go=\"`agentMode`\" pulumi-lang-python=\"`agent_mode`\" pulumi-lang-yaml=\"`agentMode`\" pulumi-lang-java=\"`agentMode`\"\u003e`agentMode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`productDefault`\" pulumi-lang-dotnet=\"`ProductDefault`\" pulumi-lang-go=\"`productDefault`\" pulumi-lang-python=\"`product_default`\" pulumi-lang-yaml=\"`productDefault`\" pulumi-lang-java=\"`productDefault`\"\u003e`productDefault`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`orgLayerUnavailable`\" pulumi-lang-dotnet=\"`OrgLayerUnavailable`\" pulumi-lang-go=\"`orgLayerUnavailable`\" pulumi-lang-python=\"`org_layer_unavailable`\" pulumi-lang-yaml=\"`orgLayerUnavailable`\" pulumi-lang-java=\"`orgLayerUnavailable`\"\u003e`orgLayerUnavailable`\u003c/span\u003e (Thoth could not read the floor, so it enforces).\n"
+                },
+                "sourceLayer": {
+                    "type": "string",
+                    "description": "The layer that decided it: \u003cspan pulumi-lang-nodejs=\"`org`\" pulumi-lang-dotnet=\"`Org`\" pulumi-lang-go=\"`org`\" pulumi-lang-python=\"`org`\" pulumi-lang-yaml=\"`org`\" pulumi-lang-java=\"`org`\"\u003e`org`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`agent`\" pulumi-lang-dotnet=\"`Agent`\" pulumi-lang-go=\"`agent`\" pulumi-lang-python=\"`agent`\" pulumi-lang-yaml=\"`agent`\" pulumi-lang-java=\"`agent`\"\u003e`agent`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`productDefault`\" pulumi-lang-dotnet=\"`ProductDefault`\" pulumi-lang-go=\"`productDefault`\" pulumi-lang-python=\"`product_default`\" pulumi-lang-yaml=\"`productDefault`\" pulumi-lang-java=\"`productDefault`\"\u003e`productDefault`\u003c/span\u003e.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The resolved value: \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e for \u003cspan pulumi-lang-nodejs=\"`enforcementMode`\" pulumi-lang-dotnet=\"`EnforcementMode`\" pulumi-lang-go=\"`enforcementMode`\" pulumi-lang-python=\"`enforcement_mode`\" pulumi-lang-yaml=\"`enforcementMode`\" pulumi-lang-java=\"`enforcementMode`\"\u003e`enforcementMode`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "exceptionId",
+                "locked",
+                "reason",
+                "sourceLayer",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getOrgFloorException:getOrgFloorException": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent allowed to run below the floor.\n"
+                },
+                "approvedAt": {
+                    "type": "string",
+                    "description": "When it was approved.\n"
+                },
+                "approvedBy": {
+                    "type": "string",
+                    "description": "Who approved it.\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception's ID.\n"
+                },
+                "expired": {
+                    "type": "boolean",
+                    "description": "True once its time has passed.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When it stops applying (RFC 3339).\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why, as the admin wrote it.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`approved`\" pulumi-lang-dotnet=\"`Approved`\" pulumi-lang-go=\"`approved`\" pulumi-lang-python=\"`approved`\" pulumi-lang-yaml=\"`approved`\" pulumi-lang-java=\"`approved`\"\u003e`approved`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pending`\" pulumi-lang-dotnet=\"`Pending`\" pulumi-lang-go=\"`pending`\" pulumi-lang-python=\"`pending`\" pulumi-lang-yaml=\"`pending`\" pulumi-lang-java=\"`pending`\"\u003e`pending`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\"\u003e`expired`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`revoked`\" pulumi-lang-dotnet=\"`Revoked`\" pulumi-lang-go=\"`revoked`\" pulumi-lang-python=\"`revoked`\" pulumi-lang-yaml=\"`revoked`\" pulumi-lang-java=\"`revoked`\"\u003e`revoked`\u003c/span\u003e. Only an approved, unexpired exception applies.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "agentId",
+                "approvedAt",
+                "approvedBy",
+                "exceptionId",
+                "expired",
+                "expiresAt",
+                "reason",
+                "status"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getProposalsCounts:getProposalsCounts": {
+            "properties": {
+                "accepted": {
+                    "type": "integer",
+                    "description": "Proposals a person accepted.\n"
+                },
+                "declined": {
+                    "type": "integer",
+                    "description": "Proposals a person declined.\n"
+                },
+                "open": {
+                    "type": "integer",
+                    "description": "Open proposals shown to people.\n"
+                },
+                "queued": {
+                    "type": "integer",
+                    "description": "Open proposals held back by the caps.\n"
+                },
+                "snoozed": {
+                    "type": "integer",
+                    "description": "Proposals a person snoozed until a date.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "accepted",
+                "declined",
+                "open",
+                "queued",
+                "snoozed"
             ],
             "language": {
                 "nodejs": {
@@ -3651,6 +3828,96 @@
                     "waiverReason": {
                         "type": "string",
                         "description": "Waive screening, with this reason. A waiver cannot be withdrawn."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "thoth:governance/orgFloor:OrgFloor": {
+            "properties": {
+                "exceptions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/OrgFloorException:OrgFloorException"
+                    },
+                    "description": "The exceptions that exist, sorted by agent. Read-only: this resource neither creates nor changes one. Reasons and agent IDs are data an admin wrote; treat them as data."
+                },
+                "floorMode": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e: every agent enforces, except one with a live exception. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e: there is no floor, the same as a workspace that never set one. Raising the floor to \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e works with an API key. Setting it to \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e when it is \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e needs a signed-in org admin with a recent second factor, and removes every exception."
+                },
+                "liveExceptionCount": {
+                    "type": "integer",
+                    "description": "How many exceptions apply now: approved and not yet expired."
+                },
+                "revision": {
+                    "type": "integer",
+                    "description": "The layer's revision. It rises with every change, and a change made from a stale read is refused."
+                },
+                "tenantId": {
+                    "type": "string",
+                    "description": "Tenant ID resolved from provider configuration."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "When the layer was last changed, as Thoth recorded it."
+                },
+                "updatedBy": {
+                    "type": "string",
+                    "description": "Who last changed the layer, as Thoth recorded it."
+                }
+            },
+            "required": [
+                "exceptions",
+                "floorMode",
+                "liveExceptionCount",
+                "revision",
+                "tenantId",
+                "updatedAt",
+                "updatedBy"
+            ],
+            "inputProperties": {
+                "floorMode": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e: every agent enforces, except one with a live exception. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e: there is no floor, the same as a workspace that never set one. Raising the floor to \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e works with an API key. Setting it to \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e when it is \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e needs a signed-in org admin with a recent second factor, and removes every exception."
+                }
+            },
+            "requiredInputs": [
+                "floorMode"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering OrgFloor resources.\n",
+                "properties": {
+                    "exceptions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thoth:governance/OrgFloorException:OrgFloorException"
+                        },
+                        "description": "The exceptions that exist, sorted by agent. Read-only: this resource neither creates nor changes one. Reasons and agent IDs are data an admin wrote; treat them as data."
+                    },
+                    "floorMode": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e: every agent enforces, except one with a live exception. \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e: there is no floor, the same as a workspace that never set one. Raising the floor to \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e works with an API key. Setting it to \u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e when it is \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e needs a signed-in org admin with a recent second factor, and removes every exception."
+                    },
+                    "liveExceptionCount": {
+                        "type": "integer",
+                        "description": "How many exceptions apply now: approved and not yet expired."
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "description": "The layer's revision. It rises with every change, and a change made from a stale read is refused."
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "description": "Tenant ID resolved from provider configuration."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "When the layer was last changed, as Thoth recorded it."
+                    },
+                    "updatedBy": {
+                        "type": "string",
+                        "description": "Who last changed the layer, as Thoth recorded it."
                     }
                 },
                 "type": "object"
@@ -8547,6 +8814,43 @@
                 "type": "object"
             }
         },
+        "thoth:governance/getEffectiveSettings:getEffectiveSettings": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getEffectiveSettings.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "agentId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getEffectiveSettings.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "settings": {
+                        "additionalProperties": {
+                            "$ref": "#/types/thoth:governance/getEffectiveSettingsSettings:getEffectiveSettingsSettings"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "agentId",
+                    "id",
+                    "settings"
+                ],
+                "type": "object"
+            }
+        },
         "thoth:governance/getEvidenceBundle:getEvidenceBundle": {
             "inputs": {
                 "description": "A collection of arguments for invoking getEvidenceBundle.\n",
@@ -9058,6 +9362,55 @@
                 "type": "object"
             }
         },
+        "thoth:governance/getOrgFloor:getOrgFloor": {
+            "outputs": {
+                "description": "A collection of values returned by getOrgFloor.\n",
+                "properties": {
+                    "configured": {
+                        "type": "boolean"
+                    },
+                    "exceptions": {
+                        "items": {
+                            "$ref": "#/types/thoth:governance/getOrgFloorException:getOrgFloorException"
+                        },
+                        "type": "array"
+                    },
+                    "floorMode": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "liveExceptionCount": {
+                        "type": "integer"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "tenantId": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "updatedBy": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "configured",
+                    "exceptions",
+                    "floorMode",
+                    "id",
+                    "liveExceptionCount",
+                    "revision",
+                    "tenantId",
+                    "updatedAt",
+                    "updatedBy"
+                ],
+                "type": "object"
+            }
+        },
         "thoth:governance/getPackRuleVersions:getPackRuleVersions": {
             "inputs": {
                 "description": "A collection of arguments for invoking getPackRuleVersions.\n",
@@ -9436,6 +9789,86 @@
                 "type": "object"
             }
         },
+        "thoth:governance/getProposals:getProposals": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getProposals.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "includeQueued": {
+                        "type": "boolean"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "state": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getProposals.\n",
+                "properties": {
+                    "advisory": {
+                        "type": "boolean"
+                    },
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "counts": {
+                        "$ref": "#/types/thoth:governance/getProposalsCounts:getProposalsCounts"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "includeQueued": {
+                        "type": "boolean"
+                    },
+                    "itemsJson": {
+                        "type": "string"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "openCount": {
+                        "type": "integer"
+                    },
+                    "proposalIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "stale": {
+                        "type": "boolean"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "truncated": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "advisory",
+                    "counts",
+                    "itemsJson",
+                    "note",
+                    "openCount",
+                    "proposalIds",
+                    "stale",
+                    "truncated",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
         "thoth:governance/getReportData:getReportData": {
             "inputs": {
                 "description": "A collection of arguments for invoking getReportData.\n",
@@ -9677,6 +10110,123 @@
                     "updatedAt",
                     "webhookEnabled",
                     "webhookUrl",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "thoth:governance/getToolClassRecommendations:getToolClassRecommendations": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getToolClassRecommendations.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "days": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "agentId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getToolClassRecommendations.\n",
+                "properties": {
+                    "advisory": {
+                        "type": "boolean"
+                    },
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "alreadyDeclared": {
+                        "type": "integer"
+                    },
+                    "dataState": {
+                        "type": "string"
+                    },
+                    "days": {
+                        "type": "integer"
+                    },
+                    "effectBasis": {
+                        "type": "string"
+                    },
+                    "effectCalls": {
+                        "type": "integer"
+                    },
+                    "effectNote": {
+                        "type": "string"
+                    },
+                    "effectOnlyUnconfirmed": {
+                        "type": "integer"
+                    },
+                    "effectWouldHold": {
+                        "type": "integer"
+                    },
+                    "effectWouldNoLongerBeHeld": {
+                        "type": "integer"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "itemsJson": {
+                        "type": "string"
+                    },
+                    "needsALook": {
+                        "type": "integer"
+                    },
+                    "needsMoreData": {
+                        "type": "integer"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "observedDays": {
+                        "type": "integer"
+                    },
+                    "overflowCalls": {
+                        "type": "integer"
+                    },
+                    "overflowTools": {
+                        "type": "integer"
+                    },
+                    "readCandidates": {
+                        "type": "integer"
+                    },
+                    "since": {
+                        "type": "string"
+                    },
+                    "thresholdsJson": {
+                        "type": "string"
+                    },
+                    "truncated": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "advisory",
+                    "agentId",
+                    "alreadyDeclared",
+                    "dataState",
+                    "effectBasis",
+                    "effectCalls",
+                    "effectNote",
+                    "effectOnlyUnconfirmed",
+                    "effectWouldHold",
+                    "effectWouldNoLongerBeHeld",
+                    "itemsJson",
+                    "needsALook",
+                    "needsMoreData",
+                    "note",
+                    "observedDays",
+                    "overflowCalls",
+                    "overflowTools",
+                    "readCandidates",
+                    "since",
+                    "thresholdsJson",
+                    "truncated",
                     "id"
                 ],
                 "type": "object"

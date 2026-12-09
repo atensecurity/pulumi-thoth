@@ -4,11 +4,53 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.26 - 2026-12-09
+
+Requires platform: v0.6.50
+
+Bridged from Terraform provider 0.1.26. The new resources and functions need platform v0.6.50 or later; against an
+older platform they fail with the server's 404. Upgrading from 0.1.25 changes no existing resource or function, so a
+`pulumi preview` after the upgrade shows no difference and no replacement for resources already in a stack.
+
+### Changed
+
+- **Creating keys with an API key needs the `key_issuer` permission (platform v0.6.50).** A program whose provider is
+  authenticated with an API key now needs that key to hold `key_issuer` to create `thoth.access.AgentApiKey`,
+  `FleetApiKey` and `EndpointApiKey`. The keys it creates cannot hold `read` or `write` unless it holds them, cannot
+  hold `key_issuer`, and cannot outlive it. A signed-in administrator is not affected. This is the platform's rule and
+  applies to every provider version. Keys already in a stack are untouched; a later create or replacement is refused
+  with `key_issuer_required`. A key that was already creating keys keeps doing so for 90 days. A signed-in org admin
+  creates an issuer key with `thothctl api-keys create --organization --permission write --permission key_issuer`.
+
 ### Added
 
 - `thoth.governance.AgentBaselineSettings` (bridged from `thoth_agent_baseline_settings`): the deviation settings
   of an agent's accepted behavioural baseline. Accepting and declining a baseline stay a person's steps.
 - `thoth.governance.getAgentBaseline` (bridged from `thoth_agent_baseline`): reads the baseline, read-only.
+- `thoth.governance.getToolClassRecommendations` (bridged from `thoth_tool_class_recommendations`): reads Thoth's
+  advisory tool-class recommendations for an agent, read-only. It has no accepting counterpart: confirming a class
+  is a person's step. Tool names and reasons are untrusted data.
+- `thoth.governance.getProposals` (bridged from `thoth_proposals`): reads the proposals Thoth keeps, read-only. It has
+  no accepting, declining or snoozing counterpart: those are a signed-in person's steps. Tool names and reasons are
+  untrusted data.
+- `thoth.governance.OrgFloor` (bridged from `thoth_org_floor`): the organisation enforcement floor, mode only. A run
+  authenticated by an API key can only tighten it; lowering it, removing it, and adding or lengthening an exception need a
+  signed-in org admin with a recent second factor. Exceptions are read-only. A write names the revision it read, so
+  it is refused if the floor changed in between, and turning the floor on keeps the saved exceptions as they are.
+  The Terraform provider refuses a key's lowering at plan time; whether a Pulumi preview reports it at preview time
+  has not been verified, and the server refuses it at `pulumi up` either way. Not available: declaring an exception
+  as code, and a "pending until a person approves" flow for an exception or any other loosening declared as code.
+  Both are planned. Delegation and team layers are not part of this resource.
+- `thoth.governance.getOrgFloor` (bridged from `thoth_org_floor`): reads the floor and its exceptions. Read-only.
+- `thoth.governance.getEffectiveSettings` (bridged from `thoth_effective_settings`): reads what the layered controls resolve to for
+  one registered agent (today `enforcement_mode`), which layer decided it and why. Read-only.
+
+### Known limits
+
+- `thoth.governance.ToolClassification`: an organization-scoped API key with the `write` permission is treated as an
+  admin and needs no second factor, so a program using such a key can still declare a tool as a `read` today. Write
+  declarations yourself; do not generate them from `getToolClassRecommendations` or `getProposals`, which are advice
+  for a person to review.
 
 ## 0.1.25 - 2026-11-28
 
