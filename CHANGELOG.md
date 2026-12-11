@@ -8,8 +8,8 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 Requires platform: v0.6.50
 
-Bridged from Terraform provider 0.1.26. The new resources and functions need platform v0.6.50 or later.
-Upgrading from 0.1.25 changes no existing resource or function.
+The new resources and functions need platform v0.6.50 or later. Upgrading from 0.1.25 changes no
+existing resource or function.
 
 ### Changed
 
@@ -76,8 +76,7 @@ Upgrading from 0.1.25 changes no existing resource or function.
 
 ### Changed
 
-- Updated the Terraform provider bridge to `v0.1.24`. Every Terraform resource and data source now
-  has a Pulumi mapping.
+- Every Terraform resource and data source now has a Pulumi mapping.
 - Registering an agent (`thoth.governance.Agent`) needs an admin on every workspace, from platform
   v0.6.31.
 
@@ -86,8 +85,6 @@ Upgrading from 0.1.25 changes no existing resource or function.
 - Updated `golang.org/x/net`, a security update.
 
 ## 0.1.23 - 2026-10-28
-
-Bridged from Terraform provider 0.1.23.
 
 ### Added
 
@@ -134,8 +131,8 @@ Bridged from Terraform provider 0.1.23.
 
 ### Changed
 
-- Updated the Terraform provider bridge to `v0.1.19`, including optional agent-scoped tool
-  classifications and the webhook, SIEM and PAM secret readback fixes.
+- Optional agent-scoped tool classifications, and the webhook, SIEM and PAM secret readback fixes
+  from Terraform provider 0.1.19.
 
 ## 0.1.18 - 2026-10-18
 
@@ -144,10 +141,6 @@ Bridged from Terraform provider 0.1.23.
 - `PackAssignment` accepts the governance profiles `safe-default`, `coding-agent`,
   `finance-operations` and `customer-support` as `packId`, with `profileVersion` to pin the version
   and `profileParametersJson` for paid-plan parameters.
-
-### Changed
-
-- Updated the Terraform provider bridge to `v0.1.18`.
 
 ### Upgrade note
 
@@ -161,10 +154,6 @@ parameters. Removing a profile assignment returns the agent to `safe-default`.
 - `governance.ToolClassification` declares the reviewed effects of one exact tool name (`read`,
   `write`, `delete`, `execute`, `export`, `external_call`, `bulk_operation`, `credential_access`,
   `sensitive_data_access`).
-
-### Changed
-
-- Updated the Terraform provider bridge to `v0.1.17`.
 
 ### Security
 
@@ -184,10 +173,6 @@ unchanged.
   `complianceEnforcementMode`), and `McpVendor` gains manifest signature, capability, runtime
   identity and egress attributes.
 
-### Changed
-
-- Updated the Terraform provider bridge to `v0.1.16`.
-
 ### Upgrade note
 
 Applying a compliance declaration requires a Thoth service that supports it. Otherwise the update fails
@@ -195,7 +180,7 @@ with `Compliance capability mismatch` and changes nothing. Every other resource 
 
 ## 0.1.15 - 2026-07-23
 
-Maintenance release. Updated the Terraform provider bridge to `v0.1.15`.
+Maintenance release.
 
 ## 0.1.14 - 2026-07-10
 
@@ -205,7 +190,6 @@ Maintenance release.
 
 ### Changed
 
-- Updated the Terraform provider bridge to `v0.1.13`.
 - The Node.js SDK is published as `@atensec/pulumi-thoth`.
 
 ### Added
@@ -213,10 +197,6 @@ Maintenance release.
 - Cross-language examples for Node.js, Python and .NET.
 
 ## 0.1.12 - 2026-06-10
-
-### Changed
-
-- Updated the Terraform provider bridge to `v0.1.12`.
 
 ### Added
 
