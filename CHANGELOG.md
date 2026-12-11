@@ -4,6 +4,31 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.27 - 2026-12-11
+
+Upgrade before or with platform v0.6.53. The provider changes how it reads one resource; the other notes describe what
+that platform release refuses from an API key, so an update that loosened these settings with a key now fails.
+
+### Changed
+
+- **`thoth.governance.Policy`: a change to an active rule no longer takes it out of enforcement.** With platform
+  v0.6.53, an API key's change to an active rule waits beside it as a pending replacement, and the active rule keeps
+  enforcing its current content until a signed-in org admin approves the change. The provider reads such a rule with
+  the new content and `status` `pending`, so `pulumi up` and the next `pulumi preview` show no difference. Upgrade the
+  provider before or with that platform release.
+- **`thoth.fleet.Endpoint` with an API key: a looser value is refused, never dropped (platform v0.6.53).** A new
+  endpoint starts in `enforce`; `enforcementMode` may only tighten, `status` may only be `online` or `offline`, and
+  `agentIds` may only keep or remove agents. A looser value fails with 403 `key_loosening_needs_person`; a signed-in
+  org admin with a recent second factor makes that change.
+- **`thoth.governance.AgentEnforcement`: `afterDecline` may only get stricter with an API key (platform v0.6.53).**
+  `raise` < `stop` < `quarantine`, and a shorter `afterDeclineMinutes` is softer.
+
+### Added
+
+- **`thoth.access.FleetApiKey` can create a fleet enrolment key (platform v0.6.53).** Set `permissions: ["enroll"]`,
+  with no other permission. The key only lets a machine in that fleet add itself to your endpoint inventory, together
+  with its agent key, with `thoth hook enrol` in `thoth` 0.4.5 on a dedicated or customer-hosted deployment.
+
 ## 0.1.26 - 2026-12-09
 
 Requires platform: v0.6.50
