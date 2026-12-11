@@ -1031,7 +1031,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Allowed permissions: read, write, execute."
+                    "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                 },
                 "prefix": {
                     "type": "string",
@@ -1081,7 +1081,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Allowed permissions: read, write, execute."
+                    "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                 },
                 "scopeTargetId": {
                     "type": "string",
@@ -1137,7 +1137,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Allowed permissions: read, write, execute."
+                        "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                     },
                     "prefix": {
                         "type": "string",
@@ -4680,7 +4680,7 @@
                 },
                 "status": {
                     "type": "string",
-                    "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content) until a signed-in org admin approves it; the provider warns when it reads one."
+                    "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content: the live rule keeps enforcing its current content) until a signed-in org admin approves it; the provider warns when it reads one."
                 },
                 "tenantId": {
                     "type": "string",
@@ -4809,7 +4809,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content) until a signed-in org admin approves it; the provider warns when it reads one."
+                        "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content: the live rule keeps enforcing its current content) until a signed-in org admin approves it; the provider warns when it reads one."
                     },
                     "tenantId": {
                         "type": "string",
