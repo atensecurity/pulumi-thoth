@@ -1031,7 +1031,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Allowed permissions: read, write, execute."
+                    "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                 },
                 "prefix": {
                     "type": "string",
@@ -1081,7 +1081,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Allowed permissions: read, write, execute."
+                    "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                 },
                 "scopeTargetId": {
                     "type": "string",
@@ -1137,7 +1137,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Allowed permissions: read, write, execute."
+                        "description": "Allowed permissions: read, write, execute; or enroll alone for a fleet enrolment key."
                     },
                     "prefix": {
                         "type": "string",
@@ -1428,7 +1428,7 @@
                 },
                 "compiledPolicyJson": {
                     "type": "string",
-                    "description": "Compiled provider-native policy JSON from GovAPI."
+                    "description": "Compiled provider-native policy JSON from GovAPI. Empty ({}) unless\u003cspan pulumi-lang-nodejs=\" enforcementMode \" pulumi-lang-dotnet=\" EnforcementMode \" pulumi-lang-go=\" enforcementMode \" pulumi-lang-python=\" enforcement_mode \" pulumi-lang-yaml=\" enforcementMode \" pulumi-lang-java=\" enforcementMode \"\u003e enforcementMode \u003c/span\u003eis enforce."
                 },
                 "createdAt": {
                     "type": "string",
@@ -1440,7 +1440,7 @@
                 },
                 "enforcementMode": {
                     "type": "string",
-                    "description": "Policy mode: monitor or enforce."
+                    "description": "Policy mode: monitor (the default) or enforce. A monitor policy only reports: GovAPI compiles it to an empty policy, and thothctl browser sync prints the extensions it would block, writes nothing to the browser, and removes a policy file it wrote while the policy enforced. Only enforce writes the policy."
                 },
                 "metadataJson": {
                     "type": "string",
@@ -1503,7 +1503,7 @@
                 },
                 "enforcementMode": {
                     "type": "string",
-                    "description": "Policy mode: monitor or enforce."
+                    "description": "Policy mode: monitor (the default) or enforce. A monitor policy only reports: GovAPI compiles it to an empty policy, and thothctl browser sync prints the extensions it would block, writes nothing to the browser, and removes a policy file it wrote while the policy enforced. Only enforce writes the policy."
                 },
                 "metadataJson": {
                     "type": "string",
@@ -1548,7 +1548,7 @@
                     },
                     "compiledPolicyJson": {
                         "type": "string",
-                        "description": "Compiled provider-native policy JSON from GovAPI."
+                        "description": "Compiled provider-native policy JSON from GovAPI. Empty ({}) unless\u003cspan pulumi-lang-nodejs=\" enforcementMode \" pulumi-lang-dotnet=\" EnforcementMode \" pulumi-lang-go=\" enforcementMode \" pulumi-lang-python=\" enforcement_mode \" pulumi-lang-yaml=\" enforcementMode \" pulumi-lang-java=\" enforcementMode \"\u003e enforcementMode \u003c/span\u003eis enforce."
                     },
                     "createdAt": {
                         "type": "string",
@@ -1560,7 +1560,7 @@
                     },
                     "enforcementMode": {
                         "type": "string",
-                        "description": "Policy mode: monitor or enforce."
+                        "description": "Policy mode: monitor (the default) or enforce. A monitor policy only reports: GovAPI compiles it to an empty policy, and thothctl browser sync prints the extensions it would block, writes nothing to the browser, and removes a policy file it wrote while the policy enforced. Only enforce writes the policy."
                     },
                     "metadataJson": {
                         "type": "string",
@@ -2256,7 +2256,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope."
+                    "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope. A scope (names other than `*`) lets the agent's calls pass Thoth's identity check in \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e, so \u003cspan pulumi-lang-nodejs=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-dotnet=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-go=\"`governance.AgentEnforcement`\" pulumi-lang-python=\"`governance.AgentEnforcement`\" pulumi-lang-yaml=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-java=\"`thoth.governance.AgentEnforcement`\"\u003e`thoth.governance.AgentEnforcement`\u003c/span\u003e can switch it; it does not by itself let a tool run without a hold, because a key can set it. To let specific tools run without a hold, an org admin approves a policy rule that grants them (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.Policy`\" pulumi-lang-dotnet=\"`thoth.governance.Policy`\" pulumi-lang-go=\"`governance.Policy`\" pulumi-lang-python=\"`governance.Policy`\" pulumi-lang-yaml=\"`thoth.governance.Policy`\" pulumi-lang-java=\"`thoth.governance.Policy`\"\u003e`thoth.governance.Policy`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e, `thothctl governance policies`, or the MCP tool \u003cspan pulumi-lang-nodejs=\"`previewPolicyRule`\" pulumi-lang-dotnet=\"`PreviewPolicyRule`\" pulumi-lang-go=\"`previewPolicyRule`\" pulumi-lang-python=\"`preview_policy_rule`\" pulumi-lang-yaml=\"`previewPolicyRule`\" pulumi-lang-java=\"`previewPolicyRule`\"\u003e`previewPolicyRule`\u003c/span\u003e)."
                 },
                 "displayName": {
                     "type": "string",
@@ -2287,7 +2287,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope."
+                    "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope. A scope (names other than `*`) lets the agent's calls pass Thoth's identity check in \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e, so \u003cspan pulumi-lang-nodejs=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-dotnet=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-go=\"`governance.AgentEnforcement`\" pulumi-lang-python=\"`governance.AgentEnforcement`\" pulumi-lang-yaml=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-java=\"`thoth.governance.AgentEnforcement`\"\u003e`thoth.governance.AgentEnforcement`\u003c/span\u003e can switch it; it does not by itself let a tool run without a hold, because a key can set it. To let specific tools run without a hold, an org admin approves a policy rule that grants them (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.Policy`\" pulumi-lang-dotnet=\"`thoth.governance.Policy`\" pulumi-lang-go=\"`governance.Policy`\" pulumi-lang-python=\"`governance.Policy`\" pulumi-lang-yaml=\"`thoth.governance.Policy`\" pulumi-lang-java=\"`thoth.governance.Policy`\"\u003e`thoth.governance.Policy`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e, `thothctl governance policies`, or the MCP tool \u003cspan pulumi-lang-nodejs=\"`previewPolicyRule`\" pulumi-lang-dotnet=\"`PreviewPolicyRule`\" pulumi-lang-go=\"`previewPolicyRule`\" pulumi-lang-python=\"`preview_policy_rule`\" pulumi-lang-yaml=\"`previewPolicyRule`\" pulumi-lang-java=\"`previewPolicyRule`\"\u003e`previewPolicyRule`\u003c/span\u003e)."
                 },
                 "displayName": {
                     "type": "string",
@@ -2313,7 +2313,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope."
+                        "description": "Tool names the agent is meant to use; the rules weigh calls outside it as out of scope. A scope (names other than `*`) lets the agent's calls pass Thoth's identity check in \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e, so \u003cspan pulumi-lang-nodejs=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-dotnet=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-go=\"`governance.AgentEnforcement`\" pulumi-lang-python=\"`governance.AgentEnforcement`\" pulumi-lang-yaml=\"`thoth.governance.AgentEnforcement`\" pulumi-lang-java=\"`thoth.governance.AgentEnforcement`\"\u003e`thoth.governance.AgentEnforcement`\u003c/span\u003e can switch it; it does not by itself let a tool run without a hold, because a key can set it. To let specific tools run without a hold, an org admin approves a policy rule that grants them (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.Policy`\" pulumi-lang-dotnet=\"`thoth.governance.Policy`\" pulumi-lang-go=\"`governance.Policy`\" pulumi-lang-python=\"`governance.Policy`\" pulumi-lang-yaml=\"`thoth.governance.Policy`\" pulumi-lang-java=\"`thoth.governance.Policy`\"\u003e`thoth.governance.Policy`\u003c/span\u003e \u003cspan pulumi-lang-nodejs=\"`allowedTools`\" pulumi-lang-dotnet=\"`AllowedTools`\" pulumi-lang-go=\"`allowedTools`\" pulumi-lang-python=\"`allowed_tools`\" pulumi-lang-yaml=\"`allowedTools`\" pulumi-lang-java=\"`allowedTools`\"\u003e`allowedTools`\u003c/span\u003e, `thothctl governance policies`, or the MCP tool \u003cspan pulumi-lang-nodejs=\"`previewPolicyRule`\" pulumi-lang-dotnet=\"`PreviewPolicyRule`\" pulumi-lang-go=\"`previewPolicyRule`\" pulumi-lang-python=\"`preview_policy_rule`\" pulumi-lang-yaml=\"`previewPolicyRule`\" pulumi-lang-java=\"`previewPolicyRule`\"\u003e`previewPolicyRule`\u003c/span\u003e)."
                     },
                     "displayName": {
                         "type": "string",
@@ -2422,7 +2422,7 @@
                 },
                 "enforcementMode": {
                     "type": "string",
-                    "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply)."
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply). \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e is refused while the agent has no approved scope; a scope does not let tools run without a hold."
                 },
                 "highRiskAction": {
                     "type": "string",
@@ -2451,7 +2451,7 @@
                 },
                 "enforcementMode": {
                     "type": "string",
-                    "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply)."
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply). \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e is refused while the agent has no approved scope; a scope does not let tools run without a hold."
                 },
                 "highRiskAction": {
                     "type": "string",
@@ -2479,7 +2479,7 @@
                     },
                     "enforcementMode": {
                         "type": "string",
-                        "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply)."
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`observe`\" pulumi-lang-dotnet=\"`Observe`\" pulumi-lang-go=\"`observe`\" pulumi-lang-python=\"`observe`\" pulumi-lang-yaml=\"`observe`\" pulumi-lang-java=\"`observe`\"\u003e`observe`\u003c/span\u003e (evaluate and record, allow everything) or \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e (decisions apply). \u003cspan pulumi-lang-nodejs=\"`enforce`\" pulumi-lang-dotnet=\"`Enforce`\" pulumi-lang-go=\"`enforce`\" pulumi-lang-python=\"`enforce`\" pulumi-lang-yaml=\"`enforce`\" pulumi-lang-java=\"`enforce`\"\u003e`enforce`\u003c/span\u003e is refused while the agent has no approved scope; a scope does not let tools run without a hold."
                     },
                     "highRiskAction": {
                         "type": "string",
@@ -3927,7 +3927,7 @@
             "properties": {
                 "heldActionSlackApproval": {
                     "type": "string",
-                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e (the default) or \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e. Terraform can only set \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
                 },
                 "ipAllowlists": {
                     "type": "array",
@@ -3969,7 +3969,7 @@
             "inputProperties": {
                 "heldActionSlackApproval": {
                     "type": "string",
-                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e (the default) or \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e. Terraform can only set \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
                 },
                 "ipAllowlists": {
                     "type": "array",
@@ -3992,7 +3992,7 @@
                 "properties": {
                     "heldActionSlackApproval": {
                         "type": "string",
-                        "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                        "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e (the default) or \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\"\u003e`allow`\u003c/span\u003e. Terraform can only set \u003cspan pulumi-lang-nodejs=\"`requireFreshSignIn`\" pulumi-lang-dotnet=\"`RequireFreshSignIn`\" pulumi-lang-go=\"`requireFreshSignIn`\" pulumi-lang-python=\"`require_fresh_sign_in`\" pulumi-lang-yaml=\"`requireFreshSignIn`\" pulumi-lang-java=\"`requireFreshSignIn`\"\u003e`requireFreshSignIn`\u003c/span\u003e, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
                     },
                     "ipAllowlists": {
                         "type": "array",
@@ -4693,7 +4693,7 @@
                 },
                 "status": {
                     "type": "string",
-                    "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content) until a signed-in org admin approves it; the provider warns when it reads one."
+                    "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content: the live rule keeps enforcing its current content) until a signed-in org admin approves it; the provider warns when it reads one."
                 },
                 "tenantId": {
                     "type": "string",
@@ -4822,7 +4822,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content) until a signed-in org admin approves it; the provider warns when it reads one."
+                        "description": "pending, active, disabled or rejected. pending means Thoth is not enforcing the rule (or, for a change to a live rule, its new content: the live rule keeps enforcing its current content) until a signed-in org admin approves it; the provider warns when it reads one."
                     },
                     "tenantId": {
                         "type": "string",
