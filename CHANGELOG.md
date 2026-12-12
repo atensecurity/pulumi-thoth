@@ -6,10 +6,11 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ### Changed
 
-- **`thoth.governance.Agent`: a new agent starts in `observe`.** A new agent created without a
-  `thoth.governance.AgentEnforcement` now starts in `observe` (Thoth records what enforcing would decide and allows
-  every action), or in `enforce` when the workspace's organisation floor requires it. It used to run its default
-  policy, which enforces, so an agent with no approved scope had every call refused. Existing agents keep their mode.
+- **`thoth.governance.Agent`: a brand-new agent starts in `observe`.** A new agent that Thoth has never governed (no
+  policy, endpoint, discovered record or decision), created without a `thoth.governance.AgentEnforcement`, now starts
+  in `observe` (Thoth records what enforcing would decide and allows every action), or in `enforce` when the
+  workspace's organisation floor requires it. It used to run its default policy, which enforces, so an agent with no
+  approved scope had every call refused. Any other agent keeps its policy and mode.
 
 ## 0.1.27 - 2026-12-11
 
