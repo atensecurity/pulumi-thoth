@@ -4,7 +4,21 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.28 - 2026-12-12
+
+Upgrade with platform v0.6.54. This release carries the Terraform provider 0.1.28 change to how
+`thoth.governance.AgentEnforcement` is deleted; the other notes describe what that platform release does.
+
 ### Changed
+
+- **`thoth.governance.AgentEnforcement`: `enforce` needs an approved scope.** Thoth now refuses `enforce` for an agent
+  with no approved scope, because every one of its calls would be refused. The update fails with
+  `agent_scope_required_for_enforce` and says what to set: an `approvedScope` on its `thoth.governance.Agent`, or a
+  policy that grants `allowedTools`. Deleting the resource for such an agent no longer fails: the agent keeps its
+  current mode and the provider warns.
+- **`thoth.browser.Policy`: a policy in `monitor` (the default) blocks nothing.** Thoth compiles it to an
+  empty policy (`compiledPolicyJson` is `{}`), and `thothctl browser sync` prints the extensions it would block and
+  writes nothing to the browser. Set `enforcementMode` to `enforce` for the policy to be applied.
 
 - **`thoth.governance.Agent`: a brand-new agent starts in `observe`.** A new agent that Thoth has never governed (no
   policy, endpoint, discovered record or decision), created without a `thoth.governance.AgentEnforcement`, now starts
