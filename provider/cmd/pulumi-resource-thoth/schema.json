@@ -3925,6 +3925,10 @@
         },
         "thoth:governance/orgSecuritySettings:OrgSecuritySettings": {
             "properties": {
+                "heldActionSlackApproval": {
+                    "type": "string",
+                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                },
                 "ipAllowlists": {
                     "type": "array",
                     "items": {
@@ -3954,6 +3958,7 @@
                 }
             },
             "required": [
+                "heldActionSlackApproval",
                 "ipAllowlists",
                 "requireMfa",
                 "sessionTimeoutMinutes",
@@ -3962,6 +3967,10 @@
                 "updatedBy"
             ],
             "inputProperties": {
+                "heldActionSlackApproval": {
+                    "type": "string",
+                    "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                },
                 "ipAllowlists": {
                     "type": "array",
                     "items": {
@@ -3981,6 +3990,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering OrgSecuritySettings resources.\n",
                 "properties": {
+                    "heldActionSlackApproval": {
+                        "type": "string",
+                        "description": "Whether a linked approver may approve held actions from Slack on a customer-hosted stack without a fresh sign-in: `require_fresh_sign_in` (the default) or `allow`. Terraform can only set `require_fresh_sign_in`, which turns it off: turning it on is a signed-in org admin's decision with a fresh sign-in, and GovAPI refuses it from an API key. Left out, the current value is kept and shown."
+                    },
                     "ipAllowlists": {
                         "type": "array",
                         "items": {

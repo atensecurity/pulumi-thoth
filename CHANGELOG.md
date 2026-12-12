@@ -4,6 +4,13 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `thoth.governance.OrgSecuritySettings`: `heldActionSlackApproval` shows whether approving held actions from Slack is
+  on for a customer-hosted deployment, and can be set to `require_fresh_sign_in` to turn it off. Turning it on
+  (`allow`) is a signed-in org admin's decision with a fresh sign-in; Thoth refuses it from an API key. Left out, the
+  current value is kept.
+
 ## 0.1.28 - 2026-12-12
 
 Upgrade with platform v0.6.54. This release carries the Terraform provider 0.1.28 change to how
