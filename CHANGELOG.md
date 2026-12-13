@@ -4,6 +4,13 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.29 - 2026-12-13
+
+Built from `terraform-provider-thoth` 0.1.29. Upgrade with platform v0.6.56: when an API key's change would loosen
+security, Thoth holds it for a signed-in admin, and an update now stops with an error that names the pending
+change and how to approve it, instead of reporting an inconsistent result. Credentials for MDM and browser providers
+can only be changed by a signed-in admin.
+
 ## 0.1.28 - 2026-12-12
 
 Upgrade with platform v0.6.54. This release carries the Terraform provider 0.1.28 change to how
