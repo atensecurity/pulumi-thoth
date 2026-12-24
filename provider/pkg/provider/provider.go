@@ -198,6 +198,9 @@ func Provider() tfbridge.ProviderInfo {
 			"thoth_org_floor": {
 				Tok: makeDataSource("governance", "getOrgFloor"),
 			},
+			"thoth_policy_arming_tools": {
+				Tok: makeDataSource("governance", "getPolicyArmingTools"),
+			},
 			"thoth_effective_settings": {
 				Tok: makeDataSource("governance", "getEffectiveSettings"),
 			},

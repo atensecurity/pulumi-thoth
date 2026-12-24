@@ -4,6 +4,13 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `thoth.governance.getPolicyArmingTools`: which declared tools arm a policy rule that carries `after_class`, bridged
+  from the Terraform data source `thoth_policy_arming_tools`. A `thoth.Policy` rule's `rulesJson` can carry
+  `after_class` (today `sensitive_data_access`); it works by tool class, not data. The schema and SDKs are regenerated
+  at release.
+
 ## 0.1.29 - 2026-12-13
 
 Built from `terraform-provider-thoth` 0.1.29. Upgrade with platform v0.6.56: when an API key's change would loosen
