@@ -4,12 +4,25 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.30 - 2026-12-28
+
+Built from `terraform-provider-thoth` 0.1.30. Upgrade with platform v0.6.60, which accepts `after_class` and
+`action_classes` in a policy rule.
+
 ### Added
 
 - `thoth.governance.getPolicyArmingTools`: which declared tools arm a policy rule that carries `after_class`, bridged
   from the Terraform data source `thoth_policy_arming_tools`. A `thoth.Policy` rule's `rulesJson` can carry
-  `after_class` (today `sensitive_data_access`); it works by the class declared for a tool. The schema and SDKs are regenerated
-  at release.
+  `after_class` (today `sensitive_data_access`); it works by the class declared for a tool.
+- A `thoth.Policy` rule's `rulesJson` can carry `action_classes`, a rule that matches every call to a tool the workspace
+  declared with one of the listed classes, for example `block` for one agent on `sensitive_data_access`. It works by tool
+  class, not data. Needs platform v0.6.60.
+
+### Fixed
+
+- The organization key file and the admin sign-in file are read the way `thothctl` reads them: the bare value, or the
+  JSON file `thothctl` saves. Before, the whole JSON file was sent as the key. A file that cannot be used now stops the
+  update with an error that names the file and never shows its contents.
 
 ## 0.1.29 - 2026-12-13
 
