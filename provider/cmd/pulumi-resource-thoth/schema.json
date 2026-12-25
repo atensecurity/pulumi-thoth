@@ -54,7 +54,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -75,7 +75,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
@@ -508,7 +508,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -529,7 +529,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
@@ -568,7 +568,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -589,7 +589,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
