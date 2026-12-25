@@ -4,7 +4,7 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
-## 0.1.30 - 2026-12-28
+## 0.1.30 - 2026-12-25
 
 Built from `terraform-provider-thoth` 0.1.30. Upgrade with platform v0.6.60, which accepts `after_class` and
 `action_classes` in a policy rule.
