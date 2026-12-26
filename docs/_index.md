@@ -35,10 +35,6 @@ new thoth.governance.GovernanceSettings(
   "baseline-governance",
   {
     complianceProfile: "soc2",
-    shadowLow: "allow",
-    shadowMedium: "step_up",
-    shadowHigh: "block",
-    shadowCritical: "block",
   },
   { provider }
 );
@@ -56,10 +52,6 @@ provider = thoth.Provider("thoth", tenant_id=cfg.require("tenantId"))
 thoth.governance.GovernanceSettings(
     "baseline-governance",
     compliance_profile="soc2",
-    shadow_low="allow",
-    shadow_medium="step_up",
-    shadow_high="block",
-    shadow_critical="block",
     opts=pulumi.ResourceOptions(provider=provider),
 )
 ```
@@ -80,9 +72,5 @@ var provider = new Provider("thoth", new ProviderArgs
 _ = new GovernanceSettings("baseline-governance", new GovernanceSettingsArgs
 {
     ComplianceProfile = "soc2",
-    ShadowLow = "allow",
-    ShadowMedium = "step_up",
-    ShadowHigh = "block",
-    ShadowCritical = "block",
 }, new CustomResourceOptions { Provider = provider });
 ```

@@ -83,6 +83,9 @@ func Provider() tfbridge.ProviderInfo {
 			"thoth_tenant_approvers": {
 				Tok: makeResource("governance", "TenantApprovers"),
 			},
+			"thoth_agent_owners": {
+				Tok: makeResource("governance", "AgentOwners"),
+			},
 			"thoth_model_artifact": {
 				Tok: makeResource("governance", "ModelArtifact"),
 			},
@@ -91,6 +94,9 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"thoth_org_floor": {
 				Tok: makeResource("governance", "OrgFloor"),
+			},
+			"thoth_org_limits": {
+				Tok: makeResource("governance", "OrgLimits"),
 			},
 			"thoth_recipient_policy": {
 				Tok: makeResource("governance", "RecipientPolicy"),
@@ -198,8 +204,14 @@ func Provider() tfbridge.ProviderInfo {
 			"thoth_org_floor": {
 				Tok: makeDataSource("governance", "getOrgFloor"),
 			},
+			"thoth_org_limits": {
+				Tok: makeDataSource("governance", "getOrgLimits"),
+			},
 			"thoth_policy_arming_tools": {
 				Tok: makeDataSource("governance", "getPolicyArmingTools"),
+			},
+			"thoth_scoped_exceptions": {
+				Tok: makeDataSource("governance", "getScopedExceptions"),
 			},
 			"thoth_effective_settings": {
 				Tok: makeDataSource("governance", "getEffectiveSettings"),

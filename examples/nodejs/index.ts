@@ -21,10 +21,6 @@ const governanceSettings = new thoth.governance.GovernanceSettings(
   {
     complianceProfile: "soc2",
     regulatoryRegimes,
-    shadowLow: "allow",
-    shadowMedium: "step_up",
-    shadowHigh: "block",
-    shadowCritical: "block",
   },
   { provider }
 );

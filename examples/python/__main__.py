@@ -23,10 +23,6 @@ governance_settings = thoth.governance.GovernanceSettings(
     "baseline-governance",
     compliance_profile="soc2",
     regulatory_regimes=regulatory_regimes,
-    shadow_low="allow",
-    shadow_medium="step_up",
-    shadow_high="block",
-    shadow_critical="block",
     opts=pulumi.ResourceOptions(provider=provider),
 )
 

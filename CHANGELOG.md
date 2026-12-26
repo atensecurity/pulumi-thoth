@@ -4,6 +4,28 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+## 0.1.31 - 2026-12-26
+
+Built from `terraform-provider-thoth` 0.1.31. Upgrade with platform v0.6.63 or later, which agent owners and the
+organisation's limits need.
+
+### Added
+
+- `thoth.governance.AgentOwners`: the people who own one agent, bridged from the Terraform resource `thoth_agent_owners`. A
+  signed-in org admin with a recent second factor chooses them; an API key is refused. Needs the Enterprise plan.
+- `thoth.governance.OrgLimits` and `thoth.governance.getOrgLimits`: the organisation's limits, which apply to every agent
+  that enforces, bridged from the Terraform resource and data source `thoth_org_limits`. An update with an organisation API
+  key can add a limit or lower an amount; removing or raising one needs a signed-in org admin with a recent second factor.
+- `thoth.governance.getEffectiveSettings`: `orgLimits` lists the limits as they apply to the agent.
+- `thoth.governance.getScopedExceptions`: what approvals let agents do again without asking, bridged from the Terraform
+  data source `thoth_scoped_exceptions`. Needs platform v0.6.62.
+
+### Deprecated
+
+- `thoth.governance.GovernanceSettings`: `shadowLow`, `shadowMedium`, `shadowHigh` and `shadowCritical` have no effect.
+  Thoth uses its own built-in defaults for agents that are not registered. Removing the four properties changes no
+  decision.
+
 ## 0.1.30 - 2026-12-25
 
 Built from `terraform-provider-thoth` 0.1.30. Upgrade with platform v0.6.60, which accepts `after_class` and

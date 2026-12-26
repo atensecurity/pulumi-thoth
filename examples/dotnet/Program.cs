@@ -29,10 +29,6 @@ return await Deployment.RunAsync(() =>
     {
         ComplianceProfile = "soc2",
         RegulatoryRegimes = regulatoryRegimes,
-        ShadowLow = "allow",
-        ShadowMedium = "step_up",
-        ShadowHigh = "block",
-        ShadowCritical = "block",
     }, new CustomResourceOptions
     {
         Provider = provider,

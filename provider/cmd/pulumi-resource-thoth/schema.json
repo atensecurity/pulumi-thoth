@@ -54,7 +54,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -75,7 +75,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
@@ -251,6 +251,84 @@
                 }
             }
         },
+        "thoth:governance/OrgLimitsAmountLimit:OrgLimitsAmountLimit": {
+            "properties": {
+                "argument": {
+                    "type": "string",
+                    "description": "The argument that carries the amount, as \u003cspan pulumi-lang-nodejs=\"`amount`\" pulumi-lang-dotnet=\"`Amount`\" pulumi-lang-go=\"`amount`\" pulumi-lang-python=\"`amount`\" pulumi-lang-yaml=\"`amount`\" pulumi-lang-java=\"`amount`\"\u003e`amount`\u003c/span\u003e or `payment.amount`. Its spelling must match exactly.\n"
+                },
+                "max": {
+                    "type": "number",
+                    "description": "The largest amount that needs no org admin. The number has no currency: it is compared with the argument as sent.\n"
+                },
+                "toolName": {
+                    "type": "string",
+                    "description": "The tool's exact name, in lower case.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "argument",
+                "max",
+                "toolName"
+            ]
+        },
+        "thoth:governance/OrgLimitsException:OrgLimitsException": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent the exception is for.\n"
+                },
+                "approvedAt": {
+                    "type": "string",
+                    "description": "When it was approved.\n"
+                },
+                "approvedBy": {
+                    "type": "string",
+                    "description": "Who approved it.\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception's ID.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When it stops applying (RFC 3339, at most 720 hours from when it was made).\n"
+                },
+                "limit": {
+                    "type": "string",
+                    "description": "The limit: `tool:NAME`, `class:NAME` or `amount:TOOL:ARGUMENT`.\n"
+                },
+                "max": {
+                    "type": "number",
+                    "description": "The agent's own maximum, for an exception to an amount limit (null otherwise).\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why, as the admin wrote it.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`approved`\" pulumi-lang-dotnet=\"`Approved`\" pulumi-lang-go=\"`approved`\" pulumi-lang-python=\"`approved`\" pulumi-lang-yaml=\"`approved`\" pulumi-lang-java=\"`approved`\"\u003e`approved`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\"\u003e`expired`\u003c/span\u003e. Only an approved exception applies.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "agentId",
+                        "approvedAt",
+                        "approvedBy",
+                        "exceptionId",
+                        "expiresAt",
+                        "limit",
+                        "max",
+                        "reason",
+                        "status"
+                    ]
+                }
+            }
+        },
         "thoth:governance/PolicyArgumentCondition:PolicyArgumentCondition": {
             "properties": {
                 "argument": {
@@ -332,6 +410,73 @@
                 "reasonCode",
                 "resolution",
                 "toolName"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getEffectiveSettingsOrgLimits:getEffectiveSettingsOrgLimits": {
+            "properties": {
+                "applied": {
+                    "type": "boolean",
+                    "description": "False for an agent in observe: a limit is recorded there and stops nothing.\n"
+                },
+                "limits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/getEffectiveSettingsOrgLimitsLimit:getEffectiveSettingsOrgLimitsLimit"
+                    },
+                    "description": "One entry for each limit.\n"
+                },
+                "readable": {
+                    "type": "boolean",
+                    "description": "False when Thoth could not read the limits: an agent that enforces is then blocked.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "applied",
+                "limits",
+                "readable"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getEffectiveSettingsOrgLimitsLimit:getEffectiveSettingsOrgLimitsLimit": {
+            "properties": {
+                "effect": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`block`\" pulumi-lang-dotnet=\"`Block`\" pulumi-lang-go=\"`block`\" pulumi-lang-python=\"`block`\" pulumi-lang-yaml=\"`block`\" pulumi-lang-java=\"`block`\"\u003e`block`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`hold`\" pulumi-lang-dotnet=\"`Hold`\" pulumi-lang-go=\"`hold`\" pulumi-lang-python=\"`hold`\" pulumi-lang-yaml=\"`hold`\" pulumi-lang-java=\"`hold`\"\u003e`hold`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\"\u003e`none`\u003c/span\u003e while an exception lets this agent past it.\n"
+                },
+                "exceptionExpiresAt": {
+                    "type": "string",
+                    "description": "When that exception stops applying (empty when none does).\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception that applies to this agent (empty when none does).\n"
+                },
+                "limit": {
+                    "type": "string",
+                    "description": "The limit: `tool:NAME`, `class:NAME` or `amount:TOOL:ARGUMENT`.\n"
+                },
+                "max": {
+                    "type": "number",
+                    "description": "For an amount limit, the amount this agent may reach before a call is held, its exception included.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "effect",
+                "exceptionExpiresAt",
+                "exceptionId",
+                "limit",
+                "max"
             ],
             "language": {
                 "nodejs": {
@@ -428,6 +573,90 @@
                 }
             }
         },
+        "thoth:governance/getOrgLimitsAmountLimit:getOrgLimitsAmountLimit": {
+            "properties": {
+                "argument": {
+                    "type": "string",
+                    "description": "The argument that carries the amount.\n"
+                },
+                "max": {
+                    "type": "number",
+                    "description": "The largest amount that needs no org admin.\n"
+                },
+                "toolName": {
+                    "type": "string",
+                    "description": "The tool's name.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "argument",
+                "max",
+                "toolName"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getOrgLimitsException:getOrgLimitsException": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent the exception is for.\n"
+                },
+                "approvedAt": {
+                    "type": "string",
+                    "description": "When it was approved.\n"
+                },
+                "approvedBy": {
+                    "type": "string",
+                    "description": "Who approved it.\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "The exception's ID.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When it stops applying (RFC 3339).\n"
+                },
+                "limit": {
+                    "type": "string",
+                    "description": "The limit: `tool:NAME`, `class:NAME` or `amount:TOOL:ARGUMENT`.\n"
+                },
+                "max": {
+                    "type": "number",
+                    "description": "The agent's own maximum, for an exception to an amount limit (null otherwise).\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why, as the admin wrote it.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`approved`\" pulumi-lang-dotnet=\"`Approved`\" pulumi-lang-go=\"`approved`\" pulumi-lang-python=\"`approved`\" pulumi-lang-yaml=\"`approved`\" pulumi-lang-java=\"`approved`\"\u003e`approved`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\"\u003e`expired`\u003c/span\u003e. Only an approved exception applies.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "agentId",
+                "approvedAt",
+                "approvedBy",
+                "exceptionId",
+                "expiresAt",
+                "limit",
+                "max",
+                "reason",
+                "status"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "thoth:governance/getPolicyArmingToolsTool:getPolicyArmingToolsTool": {
             "properties": {
                 "agentId": {
@@ -496,6 +725,101 @@
                     "requiredInputs": []
                 }
             }
+        },
+        "thoth:governance/getScopedExceptionsException:getScopedExceptionsException": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The one agent it covers.\n"
+                },
+                "arguments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/getScopedExceptionsExceptionArgument:getScopedExceptionsExceptionArgument"
+                    },
+                    "description": "Every argument a covered call has. A call with one more or one less is still held.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When it was made (RFC 3339).\n"
+                },
+                "createdBy": {
+                    "type": "string",
+                    "description": "The admin who made it.\n"
+                },
+                "environment": {
+                    "type": "string",
+                    "description": "The one environment it covers.\n"
+                },
+                "exceptionId": {
+                    "type": "string",
+                    "description": "Its ID, for `thothctl approvals allowed end`.\n"
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When it ends (RFC 3339).\n"
+                },
+                "ruleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The policy rules whose hold it lifts. It stops when one of them is edited, and lifts nothing else.\n"
+                },
+                "selfApproved": {
+                    "type": "boolean",
+                    "description": "Whether that admin also asked for the approved call, which the workspace's \u003cspan pulumi-lang-nodejs=\"`heldActionSelfApproval`\" pulumi-lang-dotnet=\"`HeldActionSelfApproval`\" pulumi-lang-go=\"`heldActionSelfApproval`\" pulumi-lang-python=\"`held_action_self_approval`\" pulumi-lang-yaml=\"`heldActionSelfApproval`\" pulumi-lang-java=\"`heldActionSelfApproval`\"\u003e`heldActionSelfApproval`\u003c/span\u003e setting allows.\n"
+                },
+                "toolName": {
+                    "type": "string",
+                    "description": "The one tool it covers.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "agentId",
+                "arguments",
+                "createdAt",
+                "createdBy",
+                "environment",
+                "exceptionId",
+                "expiresAt",
+                "ruleIds",
+                "selfApproved",
+                "toolName"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "thoth:governance/getScopedExceptionsExceptionArgument:getScopedExceptionsExceptionArgument": {
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`exact`\" pulumi-lang-dotnet=\"`Exact`\" pulumi-lang-go=\"`exact`\" pulumi-lang-python=\"`exact`\" pulumi-lang-yaml=\"`exact`\" pulumi-lang-java=\"`exact`\"\u003e`exact`\u003c/span\u003e (the approved value, which Thoth does not return), \u003cspan pulumi-lang-nodejs=\"`upTo`\" pulumi-lang-dotnet=\"`UpTo`\" pulumi-lang-go=\"`upTo`\" pulumi-lang-python=\"`up_to`\" pulumi-lang-yaml=\"`upTo`\" pulumi-lang-java=\"`upTo`\"\u003e`upTo`\u003c/span\u003e (a number from 0 to \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\"\u003e`limit`\u003c/span\u003e) or \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\"\u003e`any`\u003c/span\u003e.\n"
+                },
+                "limit": {
+                    "type": "string",
+                    "description": "With \u003cspan pulumi-lang-nodejs=\"`upTo`\" pulumi-lang-dotnet=\"`UpTo`\" pulumi-lang-go=\"`upTo`\" pulumi-lang-python=\"`up_to`\" pulumi-lang-yaml=\"`upTo`\" pulumi-lang-java=\"`upTo`\"\u003e`upTo`\u003c/span\u003e: the largest number allowed. Empty otherwise.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The argument, as the agent named it.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "kind",
+                "limit",
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
         }
     },
     "provider": {
@@ -508,7 +832,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -529,7 +853,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
@@ -568,7 +892,7 @@
             },
             "adminBearerTokenFile": {
                 "type": "string",
-                "description": "Path to a file containing the admin bearer token."
+                "description": "Path to a file containing the admin bearer token: the bare token, or a JSON object with a \u003cspan pulumi-lang-nodejs=\"`token`\" pulumi-lang-dotnet=\"`Token`\" pulumi-lang-go=\"`token`\" pulumi-lang-python=\"`token`\" pulumi-lang-yaml=\"`token`\" pulumi-lang-java=\"`token`\"\u003e`token`\u003c/span\u003e field."
             },
             "apexDomain": {
                 "type": "string",
@@ -589,7 +913,7 @@
             },
             "orgApiKeyFile": {
                 "type": "string",
-                "description": "Path to a file containing the organization-scoped API key."
+                "description": "Path to a file containing the organization-scoped API key: the bare key, or the JSON that `thothctl api-keys create --json` prints (its \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\"\u003e`apiKey`\u003c/span\u003e field is used)."
             },
             "requestTimeoutSeconds": {
                 "type": "integer",
@@ -2521,6 +2845,68 @@
                 "type": "object"
             }
         },
+        "thoth:governance/agentOwners:AgentOwners": {
+            "properties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent. It must be registered already, for example with \u003cspan pulumi-lang-nodejs=\"`thoth.governance.Agent`\" pulumi-lang-dotnet=\"`thoth.governance.Agent`\" pulumi-lang-go=\"`governance.Agent`\" pulumi-lang-python=\"`governance.Agent`\" pulumi-lang-yaml=\"`thoth.governance.Agent`\" pulumi-lang-java=\"`thoth.governance.Agent`\"\u003e`thoth.governance.Agent`\u003c/span\u003e."
+                },
+                "revision": {
+                    "type": "integer",
+                    "description": "How many times the owners have been saved. A save names the revision the plan was made against, so a change made elsewhere since then is refused rather than overwritten."
+                },
+                "userIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "WorkOS user IDs (such as user_01H...) of every owner the agent should have, at most 20. Each must be a verified, active member of the organization."
+                }
+            },
+            "required": [
+                "agentId",
+                "revision",
+                "userIds"
+            ],
+            "inputProperties": {
+                "agentId": {
+                    "type": "string",
+                    "description": "The agent. It must be registered already, for example with \u003cspan pulumi-lang-nodejs=\"`thoth.governance.Agent`\" pulumi-lang-dotnet=\"`thoth.governance.Agent`\" pulumi-lang-go=\"`governance.Agent`\" pulumi-lang-python=\"`governance.Agent`\" pulumi-lang-yaml=\"`thoth.governance.Agent`\" pulumi-lang-java=\"`thoth.governance.Agent`\"\u003e`thoth.governance.Agent`\u003c/span\u003e."
+                },
+                "userIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "WorkOS user IDs (such as user_01H...) of every owner the agent should have, at most 20. Each must be a verified, active member of the organization."
+                }
+            },
+            "requiredInputs": [
+                "agentId",
+                "userIds"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AgentOwners resources.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string",
+                        "description": "The agent. It must be registered already, for example with \u003cspan pulumi-lang-nodejs=\"`thoth.governance.Agent`\" pulumi-lang-dotnet=\"`thoth.governance.Agent`\" pulumi-lang-go=\"`governance.Agent`\" pulumi-lang-python=\"`governance.Agent`\" pulumi-lang-yaml=\"`thoth.governance.Agent`\" pulumi-lang-java=\"`thoth.governance.Agent`\"\u003e`thoth.governance.Agent`\u003c/span\u003e."
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "description": "How many times the owners have been saved. A save names the revision the plan was made against, so a change made elsewhere since then is refused rather than overwritten."
+                    },
+                    "userIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "WorkOS user IDs (such as user_01H...) of every owner the agent should have, at most 20. Each must be a verified, active member of the organization."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "thoth:governance/approvalDecision:ApprovalDecision": {
             "properties": {
                 "approvalId": {
@@ -3323,19 +3709,23 @@
                 },
                 "shadowCritical": {
                     "type": "string",
-                    "description": "Default action for critical risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowHigh": {
                     "type": "string",
-                    "description": "Default action for high risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowLow": {
                     "type": "string",
-                    "description": "Default action for low risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowMedium": {
                     "type": "string",
-                    "description": "Default action for medium risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "tenantId": {
                     "type": "string",
@@ -3460,19 +3850,23 @@
                 },
                 "shadowCritical": {
                     "type": "string",
-                    "description": "Default action for critical risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowHigh": {
                     "type": "string",
-                    "description": "Default action for high risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowLow": {
                     "type": "string",
-                    "description": "Default action for low risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "shadowMedium": {
                     "type": "string",
-                    "description": "Default action for medium risk events."
+                    "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                    "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                 },
                 "toolRiskOverrides": {
                     "type": "object",
@@ -3610,19 +4004,23 @@
                     },
                     "shadowCritical": {
                         "type": "string",
-                        "description": "Default action for critical risk events."
+                        "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                        "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                     },
                     "shadowHigh": {
                         "type": "string",
-                        "description": "Default action for high risk events."
+                        "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                        "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                     },
                     "shadowLow": {
                         "type": "string",
-                        "description": "Default action for low risk events."
+                        "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                        "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                     },
                     "shadowMedium": {
                         "type": "string",
-                        "description": "Default action for medium risk events."
+                        "description": "Has no effect. Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes.",
+                        "deprecationMessage": "Thoth uses its own built-in defaults for agents that are not registered. Remove shadow_low, shadow_medium,\u003cspan pulumi-lang-nodejs=\" shadowHigh \" pulumi-lang-dotnet=\" ShadowHigh \" pulumi-lang-go=\" shadowHigh \" pulumi-lang-python=\" shadow_high \" pulumi-lang-yaml=\" shadowHigh \" pulumi-lang-java=\" shadowHigh \"\u003e shadowHigh \u003c/span\u003eand shadow_critical; no decision changes."
                     },
                     "tenantId": {
                         "type": "string",
@@ -3950,6 +4348,146 @@
                     "updatedBy": {
                         "type": "string",
                         "description": "Who last changed the layer, as Thoth recorded it."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "thoth:governance/orgLimits:OrgLimits": {
+            "properties": {
+                "amountLimits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/OrgLimitsAmountLimit:OrgLimitsAmountLimit"
+                    },
+                    "description": "Amounts above which a call is held for an org admin, whoever the agent's own approvers are. A call that leaves the amount out, or sends something that is not a plain number, is held too. At most one for each argument of a tool. Leaving it out means none."
+                },
+                "blockedClasses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Kinds of action no agent may take: \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\"\u003e`read`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`write`\" pulumi-lang-dotnet=\"`Write`\" pulumi-lang-go=\"`write`\" pulumi-lang-python=\"`write`\" pulumi-lang-yaml=\"`write`\" pulumi-lang-java=\"`write`\"\u003e`write`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`delete`\" pulumi-lang-dotnet=\"`Delete`\" pulumi-lang-go=\"`delete`\" pulumi-lang-python=\"`delete`\" pulumi-lang-yaml=\"`delete`\" pulumi-lang-java=\"`delete`\"\u003e`delete`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`execute`\" pulumi-lang-dotnet=\"`Execute`\" pulumi-lang-go=\"`execute`\" pulumi-lang-python=\"`execute`\" pulumi-lang-yaml=\"`execute`\" pulumi-lang-java=\"`execute`\"\u003e`execute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`export`\" pulumi-lang-dotnet=\"`Export`\" pulumi-lang-go=\"`export`\" pulumi-lang-python=\"`export`\" pulumi-lang-yaml=\"`export`\" pulumi-lang-java=\"`export`\"\u003e`export`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`externalCall`\" pulumi-lang-dotnet=\"`ExternalCall`\" pulumi-lang-go=\"`externalCall`\" pulumi-lang-python=\"`external_call`\" pulumi-lang-yaml=\"`externalCall`\" pulumi-lang-java=\"`externalCall`\"\u003e`externalCall`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bulkOperation`\" pulumi-lang-dotnet=\"`BulkOperation`\" pulumi-lang-go=\"`bulkOperation`\" pulumi-lang-python=\"`bulk_operation`\" pulumi-lang-yaml=\"`bulkOperation`\" pulumi-lang-java=\"`bulkOperation`\"\u003e`bulkOperation`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`credentialAccess`\" pulumi-lang-dotnet=\"`CredentialAccess`\" pulumi-lang-go=\"`credentialAccess`\" pulumi-lang-python=\"`credential_access`\" pulumi-lang-yaml=\"`credentialAccess`\" pulumi-lang-java=\"`credentialAccess`\"\u003e`credentialAccess`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sensitiveDataAccess`\" pulumi-lang-dotnet=\"`SensitiveDataAccess`\" pulumi-lang-go=\"`sensitiveDataAccess`\" pulumi-lang-python=\"`sensitive_data_access`\" pulumi-lang-yaml=\"`sensitiveDataAccess`\" pulumi-lang-java=\"`sensitiveDataAccess`\"\u003e`sensitiveDataAccess`\u003c/span\u003e. It covers the tools declared with that class (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.ToolClassification`\" pulumi-lang-dotnet=\"`thoth.governance.ToolClassification`\" pulumi-lang-go=\"`governance.ToolClassification`\" pulumi-lang-python=\"`governance.ToolClassification`\" pulumi-lang-yaml=\"`thoth.governance.ToolClassification`\" pulumi-lang-java=\"`thoth.governance.ToolClassification`\"\u003e`thoth.governance.ToolClassification`\u003c/span\u003e): a tool nobody declared is not covered. Leaving it out means none."
+                },
+                "blockedTools": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tools no agent may call, by exact name in lower case. Thoth compares names without regard to case. Leaving it out means none."
+                },
+                "exceptions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/OrgLimitsException:OrgLimitsException"
+                    },
+                    "description": "The exceptions that exist, sorted by agent and limit. Read-only: this resource neither creates nor changes one, and an exception goes away with its limit. Reasons and agent IDs are data an admin wrote; treat them as data."
+                },
+                "liveExceptionCount": {
+                    "type": "integer",
+                    "description": "How many exceptions apply now: approved and not yet expired."
+                },
+                "revision": {
+                    "type": "integer",
+                    "description": "The limits' revision. It rises with every change, and a change made from a stale read is refused."
+                },
+                "tenantId": {
+                    "type": "string",
+                    "description": "Tenant ID resolved from provider configuration."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "When the limits were last changed, as Thoth recorded it."
+                },
+                "updatedBy": {
+                    "type": "string",
+                    "description": "Who last changed the limits, as Thoth recorded it."
+                }
+            },
+            "required": [
+                "amountLimits",
+                "blockedClasses",
+                "blockedTools",
+                "exceptions",
+                "liveExceptionCount",
+                "revision",
+                "tenantId",
+                "updatedAt",
+                "updatedBy"
+            ],
+            "inputProperties": {
+                "amountLimits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/thoth:governance/OrgLimitsAmountLimit:OrgLimitsAmountLimit"
+                    },
+                    "description": "Amounts above which a call is held for an org admin, whoever the agent's own approvers are. A call that leaves the amount out, or sends something that is not a plain number, is held too. At most one for each argument of a tool. Leaving it out means none."
+                },
+                "blockedClasses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Kinds of action no agent may take: \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\"\u003e`read`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`write`\" pulumi-lang-dotnet=\"`Write`\" pulumi-lang-go=\"`write`\" pulumi-lang-python=\"`write`\" pulumi-lang-yaml=\"`write`\" pulumi-lang-java=\"`write`\"\u003e`write`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`delete`\" pulumi-lang-dotnet=\"`Delete`\" pulumi-lang-go=\"`delete`\" pulumi-lang-python=\"`delete`\" pulumi-lang-yaml=\"`delete`\" pulumi-lang-java=\"`delete`\"\u003e`delete`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`execute`\" pulumi-lang-dotnet=\"`Execute`\" pulumi-lang-go=\"`execute`\" pulumi-lang-python=\"`execute`\" pulumi-lang-yaml=\"`execute`\" pulumi-lang-java=\"`execute`\"\u003e`execute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`export`\" pulumi-lang-dotnet=\"`Export`\" pulumi-lang-go=\"`export`\" pulumi-lang-python=\"`export`\" pulumi-lang-yaml=\"`export`\" pulumi-lang-java=\"`export`\"\u003e`export`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`externalCall`\" pulumi-lang-dotnet=\"`ExternalCall`\" pulumi-lang-go=\"`externalCall`\" pulumi-lang-python=\"`external_call`\" pulumi-lang-yaml=\"`externalCall`\" pulumi-lang-java=\"`externalCall`\"\u003e`externalCall`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bulkOperation`\" pulumi-lang-dotnet=\"`BulkOperation`\" pulumi-lang-go=\"`bulkOperation`\" pulumi-lang-python=\"`bulk_operation`\" pulumi-lang-yaml=\"`bulkOperation`\" pulumi-lang-java=\"`bulkOperation`\"\u003e`bulkOperation`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`credentialAccess`\" pulumi-lang-dotnet=\"`CredentialAccess`\" pulumi-lang-go=\"`credentialAccess`\" pulumi-lang-python=\"`credential_access`\" pulumi-lang-yaml=\"`credentialAccess`\" pulumi-lang-java=\"`credentialAccess`\"\u003e`credentialAccess`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sensitiveDataAccess`\" pulumi-lang-dotnet=\"`SensitiveDataAccess`\" pulumi-lang-go=\"`sensitiveDataAccess`\" pulumi-lang-python=\"`sensitive_data_access`\" pulumi-lang-yaml=\"`sensitiveDataAccess`\" pulumi-lang-java=\"`sensitiveDataAccess`\"\u003e`sensitiveDataAccess`\u003c/span\u003e. It covers the tools declared with that class (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.ToolClassification`\" pulumi-lang-dotnet=\"`thoth.governance.ToolClassification`\" pulumi-lang-go=\"`governance.ToolClassification`\" pulumi-lang-python=\"`governance.ToolClassification`\" pulumi-lang-yaml=\"`thoth.governance.ToolClassification`\" pulumi-lang-java=\"`thoth.governance.ToolClassification`\"\u003e`thoth.governance.ToolClassification`\u003c/span\u003e): a tool nobody declared is not covered. Leaving it out means none."
+                },
+                "blockedTools": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tools no agent may call, by exact name in lower case. Thoth compares names without regard to case. Leaving it out means none."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering OrgLimits resources.\n",
+                "properties": {
+                    "amountLimits": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thoth:governance/OrgLimitsAmountLimit:OrgLimitsAmountLimit"
+                        },
+                        "description": "Amounts above which a call is held for an org admin, whoever the agent's own approvers are. A call that leaves the amount out, or sends something that is not a plain number, is held too. At most one for each argument of a tool. Leaving it out means none."
+                    },
+                    "blockedClasses": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Kinds of action no agent may take: \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\"\u003e`read`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`write`\" pulumi-lang-dotnet=\"`Write`\" pulumi-lang-go=\"`write`\" pulumi-lang-python=\"`write`\" pulumi-lang-yaml=\"`write`\" pulumi-lang-java=\"`write`\"\u003e`write`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`delete`\" pulumi-lang-dotnet=\"`Delete`\" pulumi-lang-go=\"`delete`\" pulumi-lang-python=\"`delete`\" pulumi-lang-yaml=\"`delete`\" pulumi-lang-java=\"`delete`\"\u003e`delete`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`execute`\" pulumi-lang-dotnet=\"`Execute`\" pulumi-lang-go=\"`execute`\" pulumi-lang-python=\"`execute`\" pulumi-lang-yaml=\"`execute`\" pulumi-lang-java=\"`execute`\"\u003e`execute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`export`\" pulumi-lang-dotnet=\"`Export`\" pulumi-lang-go=\"`export`\" pulumi-lang-python=\"`export`\" pulumi-lang-yaml=\"`export`\" pulumi-lang-java=\"`export`\"\u003e`export`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`externalCall`\" pulumi-lang-dotnet=\"`ExternalCall`\" pulumi-lang-go=\"`externalCall`\" pulumi-lang-python=\"`external_call`\" pulumi-lang-yaml=\"`externalCall`\" pulumi-lang-java=\"`externalCall`\"\u003e`externalCall`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bulkOperation`\" pulumi-lang-dotnet=\"`BulkOperation`\" pulumi-lang-go=\"`bulkOperation`\" pulumi-lang-python=\"`bulk_operation`\" pulumi-lang-yaml=\"`bulkOperation`\" pulumi-lang-java=\"`bulkOperation`\"\u003e`bulkOperation`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`credentialAccess`\" pulumi-lang-dotnet=\"`CredentialAccess`\" pulumi-lang-go=\"`credentialAccess`\" pulumi-lang-python=\"`credential_access`\" pulumi-lang-yaml=\"`credentialAccess`\" pulumi-lang-java=\"`credentialAccess`\"\u003e`credentialAccess`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sensitiveDataAccess`\" pulumi-lang-dotnet=\"`SensitiveDataAccess`\" pulumi-lang-go=\"`sensitiveDataAccess`\" pulumi-lang-python=\"`sensitive_data_access`\" pulumi-lang-yaml=\"`sensitiveDataAccess`\" pulumi-lang-java=\"`sensitiveDataAccess`\"\u003e`sensitiveDataAccess`\u003c/span\u003e. It covers the tools declared with that class (\u003cspan pulumi-lang-nodejs=\"`thoth.governance.ToolClassification`\" pulumi-lang-dotnet=\"`thoth.governance.ToolClassification`\" pulumi-lang-go=\"`governance.ToolClassification`\" pulumi-lang-python=\"`governance.ToolClassification`\" pulumi-lang-yaml=\"`thoth.governance.ToolClassification`\" pulumi-lang-java=\"`thoth.governance.ToolClassification`\"\u003e`thoth.governance.ToolClassification`\u003c/span\u003e): a tool nobody declared is not covered. Leaving it out means none."
+                    },
+                    "blockedTools": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Tools no agent may call, by exact name in lower case. Thoth compares names without regard to case. Leaving it out means none."
+                    },
+                    "exceptions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/thoth:governance/OrgLimitsException:OrgLimitsException"
+                        },
+                        "description": "The exceptions that exist, sorted by agent and limit. Read-only: this resource neither creates nor changes one, and an exception goes away with its limit. Reasons and agent IDs are data an admin wrote; treat them as data."
+                    },
+                    "liveExceptionCount": {
+                        "type": "integer",
+                        "description": "How many exceptions apply now: approved and not yet expired."
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "description": "The limits' revision. It rises with every change, and a change made from a stale read is refused."
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "description": "Tenant ID resolved from provider configuration."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "When the limits were last changed, as Thoth recorded it."
+                    },
+                    "updatedBy": {
+                        "type": "string",
+                        "description": "Who last changed the limits, as Thoth recorded it."
                     }
                 },
                 "type": "object"
@@ -8881,6 +9419,9 @@
                     "id": {
                         "type": "string"
                     },
+                    "orgLimits": {
+                        "$ref": "#/types/thoth:governance/getEffectiveSettingsOrgLimits:getEffectiveSettingsOrgLimits"
+                    },
                     "settings": {
                         "additionalProperties": {
                             "$ref": "#/types/thoth:governance/getEffectiveSettingsSettings:getEffectiveSettingsSettings"
@@ -8891,6 +9432,7 @@
                 "required": [
                     "agentId",
                     "id",
+                    "orgLimits",
                     "settings"
                 ],
                 "type": "object"
@@ -9446,6 +9988,72 @@
                     "configured",
                     "exceptions",
                     "floorMode",
+                    "id",
+                    "liveExceptionCount",
+                    "revision",
+                    "tenantId",
+                    "updatedAt",
+                    "updatedBy"
+                ],
+                "type": "object"
+            }
+        },
+        "thoth:governance/getOrgLimits:getOrgLimits": {
+            "outputs": {
+                "description": "A collection of values returned by getOrgLimits.\n",
+                "properties": {
+                    "amountLimits": {
+                        "items": {
+                            "$ref": "#/types/thoth:governance/getOrgLimitsAmountLimit:getOrgLimitsAmountLimit"
+                        },
+                        "type": "array"
+                    },
+                    "blockedClasses": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "blockedTools": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "configured": {
+                        "type": "boolean"
+                    },
+                    "exceptions": {
+                        "items": {
+                            "$ref": "#/types/thoth:governance/getOrgLimitsException:getOrgLimitsException"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "liveExceptionCount": {
+                        "type": "integer"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "tenantId": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "updatedBy": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "amountLimits",
+                    "blockedClasses",
+                    "blockedTools",
+                    "configured",
+                    "exceptions",
                     "id",
                     "liveExceptionCount",
                     "revision",
@@ -10129,6 +10737,43 @@
                 "required": [
                     "responseJson",
                     "id"
+                ],
+                "type": "object"
+            }
+        },
+        "thoth:governance/getScopedExceptions:getScopedExceptions": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getScopedExceptions.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getScopedExceptions.\n",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "exceptions": {
+                        "items": {
+                            "$ref": "#/types/thoth:governance/getScopedExceptionsException:getScopedExceptionsException"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenantId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "exceptions",
+                    "id",
+                    "tenantId"
                 ],
                 "type": "object"
             }
