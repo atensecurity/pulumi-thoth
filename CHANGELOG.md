@@ -2,9 +2,9 @@
 
 All notable changes to `pulumi-thoth` are documented in this file.
 
-## Unreleased
+## 0.1.32 - 2026-12-27
 
-Built from the Terraform provider's next version.
+Built from `terraform-provider-thoth` 0.1.32. Works with platform v0.6.63 or later.
 
 ### Fixed
 
