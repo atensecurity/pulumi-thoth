@@ -4,6 +4,15 @@ All notable changes to `pulumi-thoth` are documented in this file.
 
 ## Unreleased
 
+Built from the Terraform provider's next version.
+
+### Fixed
+
+- `PolicyBundle`: `framework` in lower case, and `status` of `paused` or `disabled`, work.
+- `Vendor`: a new vendor without `manifestSignatureStatus` is registered as `pending`, where it was refused.
+- `PolicyException`: `requestedBy` keeps the value you configure.
+- Settings you leave out take the value Thoth reports.
+
 ## 0.1.31 - 2026-12-26
 
 Built from `terraform-provider-thoth` 0.1.31. Upgrade with platform v0.6.63 or later, which agent owners and the

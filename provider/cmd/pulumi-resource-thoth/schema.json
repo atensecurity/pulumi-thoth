@@ -1019,6 +1019,7 @@
                 "expiresAt",
                 "keyId",
                 "lastUsedAt",
+                "name",
                 "permissions",
                 "prefix",
                 "scopeLevel",
@@ -1209,6 +1210,7 @@
                 "expiresAt",
                 "keyId",
                 "lastUsedAt",
+                "name",
                 "permissions",
                 "prefix",
                 "scopeLevel",
@@ -1417,6 +1419,7 @@
                 "expiresAt",
                 "keyId",
                 "lastUsedAt",
+                "name",
                 "permissions",
                 "prefix",
                 "scopeLevel",
@@ -1678,10 +1681,14 @@
                 }
             },
             "required": [
+                "browserProfile",
                 "createdAt",
                 "deviceId",
                 "enrollmentId",
+                "lastSeenAt",
+                "metadataJson",
                 "providerName",
+                "status",
                 "tenantId",
                 "updatedAt",
                 "userId"
@@ -1836,9 +1843,12 @@
                 }
             },
             "required": [
+                "active",
                 "compiledPolicyJson",
                 "createdAt",
                 "createdBy",
+                "enforcementMode",
+                "metadataJson",
                 "name",
                 "policyId",
                 "policyJson",
@@ -2000,7 +2010,11 @@
             },
             "required": [
                 "createdAt",
+                "enabled",
+                "lastError",
+                "name",
                 "providerName",
+                "status",
                 "tenantId",
                 "updatedAt"
             ],
@@ -2085,7 +2099,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Agent IDs associated with this endpoint."
+                    "description": "Agent IDs associated with this endpoint. An API key can keep or remove agents but not add one: a signed-in org admin adds them, with\u003cspan pulumi-lang-nodejs=\" useThothctlSession \" pulumi-lang-dotnet=\" UseThothctlSession \" pulumi-lang-go=\" useThothctlSession \" pulumi-lang-python=\" use_thothctl_session \" pulumi-lang-yaml=\" useThothctlSession \" pulumi-lang-java=\" useThothctlSession \"\u003e useThothctlSession \u003c/span\u003eon the provider after thothctl auth login."
                 },
                 "createdAt": {
                     "type": "string",
@@ -2186,16 +2200,29 @@
             },
             "required": [
                 "createdAt",
+                "department",
+                "employeeEmail",
+                "employeeName",
                 "endpointId",
                 "enforcementMode",
+                "enrollment",
+                "environment",
+                "fleetId",
                 "hostname",
                 "identityBindingUser",
                 "lastSeen",
                 "managedRuntimeKeyId",
+                "os",
+                "osVersion",
+                "providerName",
+                "proxyVersion",
+                "riskScore",
                 "runtimeAuthMode",
+                "sessionsToday",
                 "status",
                 "tenantId",
-                "updatedAt"
+                "updatedAt",
+                "violationsToday"
             ],
             "inputProperties": {
                 "agentIds": {
@@ -2203,7 +2230,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Agent IDs associated with this endpoint."
+                    "description": "Agent IDs associated with this endpoint. An API key can keep or remove agents but not add one: a signed-in org admin adds them, with\u003cspan pulumi-lang-nodejs=\" useThothctlSession \" pulumi-lang-dotnet=\" UseThothctlSession \" pulumi-lang-go=\" useThothctlSession \" pulumi-lang-python=\" use_thothctl_session \" pulumi-lang-yaml=\" useThothctlSession \" pulumi-lang-java=\" useThothctlSession \"\u003e useThothctlSession \u003c/span\u003eon the provider after thothctl auth login."
                 },
                 "department": {
                     "type": "string",
@@ -2286,7 +2313,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Agent IDs associated with this endpoint."
+                        "description": "Agent IDs associated with this endpoint. An API key can keep or remove agents but not add one: a signed-in org admin adds them, with\u003cspan pulumi-lang-nodejs=\" useThothctlSession \" pulumi-lang-dotnet=\" UseThothctlSession \" pulumi-lang-go=\" useThothctlSession \" pulumi-lang-python=\" use_thothctl_session \" pulumi-lang-yaml=\" useThothctlSession \" pulumi-lang-java=\" useThothctlSession \"\u003e useThothctlSession \u003c/span\u003eon the provider after thothctl auth login."
                     },
                     "createdAt": {
                         "type": "string",
@@ -2478,6 +2505,13 @@
                 "lastDeployedAt",
                 "lastDeployedVersion",
                 "name",
+                "policyId",
+                "policyName",
+                "providerName",
+                "region",
+                "rolloutPct",
+                "rolloutStrategy",
+                "status",
                 "tenantId",
                 "updatedAt"
             ],
@@ -3178,8 +3212,11 @@
             },
             "required": [
                 "candidates",
+                "dryRun",
                 "examined",
                 "executedAt",
+                "includeBlockedEvents",
+                "limit",
                 "patchedAuthorizationDecision",
                 "patchedDecisionEvidence",
                 "patchedDecisionReasonCode",
@@ -3190,6 +3227,7 @@
                 "skippedNoChange",
                 "tenantId",
                 "updated",
+                "windowHours",
                 "wouldUpdate"
             ],
             "inputProperties": {
@@ -3359,9 +3397,12 @@
             "required": [
                 "candidates",
                 "created",
+                "dryRun",
                 "evidenceIdsJson",
                 "examined",
                 "executedAt",
+                "includeBlockedEvents",
+                "limit",
                 "skippedExisting",
                 "sourceCollection",
                 "tenantId",
@@ -5490,12 +5531,20 @@
                 }
             },
             "required": [
+                "assignments",
                 "createdAt",
                 "createdBy",
+                "description",
+                "enforcementMode",
+                "expectedHash",
                 "framework",
                 "name",
                 "policyHash",
                 "resolvedVersion",
+                "s3Uri",
+                "s3VersionId",
+                "sourceUri",
+                "status",
                 "tenantId",
                 "updatedAt",
                 "version"
@@ -5710,9 +5759,11 @@
             "required": [
                 "appliedAt",
                 "appliedBy",
+                "applyChannel",
                 "artifactId",
                 "govapiResourceJson",
                 "overrideRevoked",
+                "policyFormat",
                 "requestId",
                 "responseJson",
                 "targetEnvironment",
@@ -5878,7 +5929,7 @@
                 },
                 "requestedBy": {
                     "type": "string",
-                    "description": "Requester identity."
+                    "description": "Requester identity. Thoth records the identity of the credential that makes the request, so its audit record can name someone else."
                 },
                 "reviewDecision": {
                     "type": "string",
@@ -5961,7 +6012,7 @@
                 },
                 "requestedBy": {
                     "type": "string",
-                    "description": "Requester identity."
+                    "description": "Requester identity. Thoth records the identity of the credential that makes the request, so its audit record can name someone else."
                 },
                 "toolName": {
                     "type": "string",
@@ -6021,7 +6072,7 @@
                     },
                     "requestedBy": {
                         "type": "string",
-                        "description": "Requester identity."
+                        "description": "Requester identity. Thoth records the identity of the credential that makes the request, so its audit record can name someone else."
                     },
                     "reviewDecision": {
                         "type": "string",
@@ -6580,6 +6631,10 @@
                 }
             },
             "required": [
+                "siemProvider",
+                "siemWebhookEnabled",
+                "siemWebhookProvider",
+                "siemWebhookUrl",
                 "tenantId",
                 "updatedAt"
             ],
@@ -6973,7 +7028,9 @@
             },
             "required": [
                 "tenantId",
-                "updatedAt"
+                "updatedAt",
+                "webhookEnabled",
+                "webhookUrl"
             ],
             "inputProperties": {
                 "testWebhookOnApply": {
@@ -7269,7 +7326,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Capability bindings this vendor/runtime identity is allowed to request."
+                    "description": "Capability bindings this vendor/runtime identity is allowed to request. A new vendor needs at least one."
                 },
                 "createdAt": {
                     "type": "string",
@@ -7311,7 +7368,7 @@
                 },
                 "manifestSignatureStatus": {
                     "type": "string",
-                    "description": "Manifest signature verification status (verified, pending, failed)."
+                    "description": "Manifest signature verification status (verified, pending, failed). A new vendor is pending when this is not set."
                 },
                 "manifestSignatureVerifiedAt": {
                     "type": "string",
@@ -7355,7 +7412,9 @@
                 "manifestSignatureSigner",
                 "manifestSignatureStatus",
                 "manifestSignatureVerifiedAt",
+                "notes",
                 "runtimeIdentity",
+                "source",
                 "tenantId",
                 "updatedAt",
                 "vendorId"
@@ -7370,7 +7429,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Capability bindings this vendor/runtime identity is allowed to request."
+                    "description": "Capability bindings this vendor/runtime identity is allowed to request. A new vendor needs at least one."
                 },
                 "displayName": {
                     "type": "string",
@@ -7408,7 +7467,7 @@
                 },
                 "manifestSignatureStatus": {
                     "type": "string",
-                    "description": "Manifest signature verification status (verified, pending, failed)."
+                    "description": "Manifest signature verification status (verified, pending, failed). A new vendor is pending when this is not set."
                 },
                 "manifestSignatureVerifiedAt": {
                     "type": "string",
@@ -7448,7 +7507,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Capability bindings this vendor/runtime identity is allowed to request."
+                        "description": "Capability bindings this vendor/runtime identity is allowed to request. A new vendor needs at least one."
                     },
                     "createdAt": {
                         "type": "string",
@@ -7490,7 +7549,7 @@
                     },
                     "manifestSignatureStatus": {
                         "type": "string",
-                        "description": "Manifest signature verification status (verified, pending, failed)."
+                        "description": "Manifest signature verification status (verified, pending, failed). A new vendor is pending when this is not set."
                     },
                     "manifestSignatureVerifiedAt": {
                         "type": "string",
@@ -7582,10 +7641,12 @@
             },
             "required": [
                 "createdAt",
+                "enabled",
                 "lastError",
                 "lastSyncAt",
                 "lastSyncJobId",
                 "lastSyncStatus",
+                "name",
                 "providerName",
                 "status",
                 "syncedEndpoints",
